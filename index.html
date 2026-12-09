@@ -268,7 +268,13 @@
         const res = await fetch(API_URL);
         if (!res.ok) throw new Error("Error al consultar el inventario");
         const data = await res.json();
-        allProducts = data.filter(item => item.estado === true && item.nombre);
+        allProducts = data.filter(item => {
+          const activo =
+            item.estado === true ||
+            String(item.estado).trim().toUpperCase() === "TRUE" ||
+            String(item.estado).trim().toLowerCase() === "disponible";
+          return activo && item.nombre;
+        });
         populateFilters(allProducts);
         renderProducts();
       } catch (err) {
