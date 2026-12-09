@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinkeli — Catálogo</title>
+  <style>
+    :root {
+      --bg: #faf8f6;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #6b6560;
+      --accent: #1c1917;
+      --border: #e7e2dc;
+      --wa: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 28px;
+    }
+
+    .controls input,
+    .controls select {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.95rem;
+      min-width: 180px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: #efece8;
+      display: block;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .details {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+
+    .btn-wa {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      background: var(--wa);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 12px;
+      border-radius: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-wa:hover {
+      opacity: 0.92;
+    }
+
+    .status-msg {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 16px;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Pinkeli</h1>
+      <p>Catálogo disponible — consulta por WhatsApp</p>
+    </header>
+
+    <div class="controls">
+      <input type="search" id="searchInput" placeholder="Buscar prenda o color..." />
+      <select id="categoryFilter">
+        <option value="">Todas las categorías</option>
+      </select>
+      <select id="sizeFilter">
+        <option value="">Todas las tallas</option>
+      </select>
+    </div>
+
+    <div id="statusMsg" class="status-msg">Cargando catálogo...</div>
+    <div id="catalogGrid" class="grid"></div>
+  </div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbxHPhwBEuHeqWYd28lTYFX0V0LSZdGUcYwng4EmMo0khvMiBKC30gDY_4Ge12dP00-Ggw/exec";
+    const WHATSAPP_NUMBER = "50576867380"; // Reemplaza con el número con código 505 sin + ni espacios
+
+    let allProducts = [];
+
+    const gridEl = document.getElementById("catalogGrid");
+    const statusEl = document.getElementById("statusMsg");
+    const searchEl = document.getElementById("searchInput");
+    const catEl = document.getElementById("categoryFilter");
+    const sizeEl = document.getElementById("sizeFilter");
+
+    function buildWhatsAppLink(item) {
+      const text = `Hola! Me interesa este artículo de Pinkeli:\n• Código: ${item.id}\n• Prenda: ${item.nombre}\n• Talla: ${item.talla || "N/A"}\n• Color: ${item.color || "N/A"}\n• Precio: C$ ${item.precio}`;
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    function populateFilters(items) {
+      const categories = [...new Set(items.map(p => p.categoria).filter(Boolean))].sort();
+      const sizes = [...new Set(items.map(p => p.talla).filter(Boolean))].sort();
+
+      categories.forEach(cat => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = cat;
+        catEl.appendChild(opt);
+      });
+
+      sizes.forEach(sz => {
+        const opt = document.createElement("option");
+        opt.value = sz;
+        opt.textContent = `Talla ${sz}`;
+        sizeEl.appendChild(opt);
+      });
+    }
+
+    function renderProducts() {
+      const q = searchEl.value.trim().toLowerCase();
+      const selectedCat = catEl.value;
+      const selectedSize = sizeEl.value;
+
+      const filtered = allProducts.filter(p => {
+        const matchesQuery =
+          !q ||
+          p.nombre.toLowerCase().includes(q) ||
+          p.color.toLowerCase().includes(q) ||
+          p.id.toLowerCase().includes(q);
+        const matchesCat = !selectedCat || p.categoria === selectedCat;
+        const matchesSize = !selectedSize || p.talla === selectedSize;
+        return matchesQuery && matchesCat && matchesSize;
+      });
+
+      gridEl.innerHTML = "";
+
+      if (filtered.length === 0) {
+        statusEl.textContent = "No se encontraron prendas con esos filtros.";
+        statusEl.style.display = "block";
+        return;
+      }
+
+      statusEl.style.display = "none";
+
+      filtered.forEach(p => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const imgHtml = p.imagen
+          ? `<img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />`
+          : `<img src="" alt="Sin imagen" />`;
+
+        card.innerHTML = `
+          ${imgHtml}
+          <div class="card-body">
+            <div class="meta">${p.categoria || "General"} · ${p.id}</div>
+            <div class="title">${p.nombre}</div>
+            <div class="details">Talla: <strong>${p.talla || "-"}</strong> · Color: ${p.color || "-"}</div>
+            <div class="price">C$ ${Number(p.precio).toLocaleString("es-NI")}</div>
+            <a class="btn-wa" href="${buildWhatsAppLink(p)}" target="_blank" rel="noopener">
+              Pedir por WhatsApp
+            </a>
+          </div>
+        `;
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    async function loadCatalog() {
+      try {
+        const res = await fetch(API_URL);
+        if (!res.ok) throw new Error("Error al consultar el inventario");
+        const data = await res.json();
+        allProducts = data.filter(item => item.estado === true && item.nombre);
+        populateFilters(allProducts);
+        renderProducts();
+      } catch (err) {
+        statusEl.textContent = "No se pudo cargar el catálogo en este momento.";
+        console.error(err);
+      }
+    }
+
+    searchEl.addEventListener("input", renderProducts);
+    catEl.addEventListener("change", renderProducts);
+    sizeEl.addEventListener("change", renderProducts);
+
+    loadCatalog();
+  </script>
+</body>
+</html>
