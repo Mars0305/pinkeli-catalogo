@@ -162,7 +162,7 @@
       border-radius: 999px;
     }
 
-    /* Degradado inferior sobre la foto para leer bien la info */
+    /* Degradado inferior sobre la foto */
     .story-overlay {
       position: absolute;
       inset: auto 0 0 0;
@@ -170,6 +170,13 @@
       background: linear-gradient(to top, rgba(20, 2, 4, 0.92) 0%, rgba(20, 2, 4, 0.55) 55%, transparent 100%);
       z-index: 4;
       pointer-events: none;
+    }
+
+    .badges-row {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 6px;
     }
 
     .story-badge {
@@ -181,7 +188,18 @@
       border-radius: 999px;
       background: rgba(255, 249, 245, 0.16);
       color: var(--cream);
-      margin-bottom: 6px;
+    }
+
+    .badge-new {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #e11d48;
+      color: #ffffff;
     }
 
     .story-title {
@@ -205,7 +223,7 @@
       color: #ffffff;
     }
 
-    /* Zonas táctiles invisibles para avanzar/retroceder en móvil y escritorio */
+    /* Zonas táctiles invisibles para avanzar/retroceder */
     .tap-zone {
       position: absolute;
       top: 0;
@@ -338,7 +356,10 @@
           <img id="storyImg" src="" alt="" />
 
           <div class="story-overlay">
-            <span class="story-badge" id="storyCat"></span>
+            <div class="badges-row">
+              <span class="story-badge" id="storyCat"></span>
+              <span class="badge-new" id="storyNew" style="display:none;">Nuevo Drop</span>
+            </div>
             <div class="story-title" id="storyTitle"></div>
             <div class="story-meta" id="storyMeta"></div>
             <div class="story-price" id="storyPrice"></div>
@@ -360,7 +381,7 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbxHPhwBEuHeqWYd28lTYFX0V0LSZdGUcYwng4EmMo0khvMiBKC30gDY_4Ge12dP00-Ggw/exec";
     const WHATSAPP_NUMBER = "50582041460";
-    const SLIDE_DURATION = 5000; // 5 segundos por slide
+    const SLIDE_DURATION = 5000;
 
     let allProducts = [];
     let filteredProducts = [];
@@ -376,6 +397,7 @@
     const progressBarsEl = document.getElementById("progressBars");
     const storyImg = document.getElementById("storyImg");
     const storyCat = document.getElementById("storyCat");
+    const storyNew = document.getElementById("storyNew");
     const storyTitle = document.getElementById("storyTitle");
     const storyMeta = document.getElementById("storyMeta");
     const storyPrice = document.getElementById("storyPrice");
@@ -482,6 +504,7 @@
       storyImg.src = item.imagen || "";
       storyImg.alt = item.nombre;
       storyCat.textContent = item.categoria || "Pinkeli";
+      storyNew.style.display = item.nuevo ? "inline-block" : "none";
       storyTitle.textContent = item.nombre;
       storyMeta.textContent = `Talla: ${item.talla || "-"} · Color: ${item.color || "-"}`;
       storyPrice.textContent = `C$ ${Number(item.precio).toLocaleString("es-NI")}`;
@@ -530,13 +553,11 @@
       showSlide(0);
     }
 
-    // Navegación por botones PC y zonas táctiles en móvil
     document.getElementById("btnPrev").addEventListener("click", prevSlide);
     document.getElementById("btnNext").addEventListener("click", nextSlide);
     document.getElementById("tapPrev").addEventListener("click", prevSlide);
     document.getElementById("tapNext").addEventListener("click", nextSlide);
 
-    // Pausar al mantener presionado (móvil) o pasar el mouse (PC)
     storyCard.addEventListener("pointerdown", () => {
       isPaused = true;
       elapsedBeforePause = performance.now() - startTime;
@@ -555,14 +576,12 @@
       startTimer();
     });
 
-    // Teclado en PC (flechas izquierda/derecha)
     document.addEventListener("keydown", (e) => {
       if (document.activeElement === searchEl) return;
       if (e.key === "ArrowRight") nextSlide();
       if (e.key === "ArrowLeft") prevSlide();
     });
 
-    // Swipe táctil en celular
     let touchStartX = 0;
     storyCard.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
@@ -585,13 +604,7 @@
         const res = await fetch(API_URL);
         if (!res.ok) throw new Error("Error al consultar inventario");
         const data = await res.json();
-        allProducts = data.filter(item => {
-          const activo =
-            item.estado === true ||
-            String(item.estado).trim().toUpperCase() === "TRUE" ||
-            String(item.estado).trim().toLowerCase() === "disponible";
-          return activo && item.nombre;
-        });
+        allProducts = data.filter(item => Number(item.stock) > 0 && item.nombre);
         populateFilters(allProducts);
         applyFilters();
       } catch (err) {
