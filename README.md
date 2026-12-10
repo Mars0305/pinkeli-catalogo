@@ -1,2 +1,13 @@
-# pinkeli-catalogo
-Repositorio para el catalogo de Pinkeli_Store
+🎀 Pinkeli 🎀Catálogo Digital & Boutique OnlineElegancia, estilo y prendas seleccionadas en cada drop.✨ Sobre PinkeliPinkeli es una boutique de moda femenina ubicada en Masaya, Nicaragua, enfocada en ofrecer prendas modernas, versátiles y de edición limitada. Nuestro catálogo web permite explorar en tiempo real las piezas disponibles en inventario, filtrar por talla o categoría y consultar disponibilidad directa por WhatsApp.📍 Ubicación: Masaya, Nicaragua (agregar punto de entrega o referencia si aplica)📱 Instagram: @pinkeli_store💬 Pedidos y consultas: +505 8204-1460🚚 Entregas y envíos: (Editar: ej. Entregas locales en Masaya y envíos a todo el país)💳 Métodos de pago: (Editar: ej. Efectivo contra entrega y transferencias bancarias)🎨 Identidad VisualElementoValor / ReferenciaUso en la tiendaVino Principal#580e13Fondo principal y esencia de marcaVino Profundo#3d070aDegradados, sombras y contenedoresVino Oscuro (Cards)#2a0507Tarjetas de producto y selectoresCrema Suave#fff9f5Tipografía principal y contrastesAcento Nuevo Drop#e11d48Etiqueta destacada de mercadería recienteTipografía de MarcaAmsterdam Three / Alex BrushLogotipo y títulos principalesTipografía de LecturaCormorant Garamond & Plus Jakarta SansNombres de prendas, detalles y precios⚙️ Arquitectura del ProyectoEste proyecto funciona con una arquitectura 100% serverless y sin costos de hosting, pensada para actualizar inventario y fotografías de forma ágil:Google Sheets (Inventario) + Google Drive (Fotos)
+                     │
+                     ▼
+       Google Apps Script (API JSON)
+                     │
+                     ▼
+      GitHub Pages (Frontend Web Estático)
+Estructura del Repositoriopinkeli-catalogo/
+├── index.html          # Catálogo principal con buscador, filtros y enlace a WhatsApp
+├── README.md           # Documentación e identidad del proyecto
+└── assets/             # (Sugerido) Capturas, banners o recursos gráficos locales
+    └── preview.png     # (Opcional) Vista previa del sitio para este README
+🚀 Próximas Mejoras (Roadmap)[x] Diseño con paleta rojo vino e identidad tipográfica de Pinkeli.[x] Control numérico de Stock en Google Sheets (oculta automáticamente prendas agotadas).[x] Prioridad automática y etiqueta Nuevo Drop para ingresos recientes.[ ] Grid de 2 columnas en la vista principal para explorar más prendas de un vistazo.[ ] Vista de detalle por prenda (detalle.html) con galería de múltiples fotos (IMG_1, IMG_2...), descripción ampliada y botones de acción.[ ] Organización en Drive por carpetas (PK-001/, PK-002/...) para soportar varias fotografías por artículo.[ ] Secciones informativas (Ubicación, Métodos de pago, Políticas de cambio y Contacto) inspiradas en los destacados de Instagram.[ ] (Agrega aquí tus propias ideas: ej. carrito de reservas, modo administrador, etc.)Hecho con ❤️ para Pinkeli · Masaya, Nicaragua
