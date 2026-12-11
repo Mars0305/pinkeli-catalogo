@@ -366,7 +366,6 @@
   </footer>
 
   <script>
-    // PEGA AQUÍ LA URL DE TU WEB APP DE GOOGLE APPS SCRIPT
     const API_URL = "https://script.google.com/macros/s/AKfycbxHPhwBEuHeqWYd28lTYFX0V0LSZdGUcYwng4EmMo0khvMiBKC30gDY_4Ge12dP00-Ggw/exec";
 
     let inventarioCompleto = [];
@@ -378,7 +377,6 @@
     const tituloCategoria = document.getElementById("tituloCategoria");
     const botonesCat = document.querySelectorAll(".btn-cat");
 
-    // Leer si viene una categoría desde index.html (?categoria=Vestidos)
     function leerParametroURL() {
       const params = new URLSearchParams(window.location.search);
       const catParam = params.get("categoria");
@@ -400,15 +398,12 @@
         const respuesta = await fetch(API_URL);
         if (!respuesta.ok) throw new Error("Error de red");
         const datos = await respuesta.json();
-        console.log("Respuesta de Apps Script:", datos);
 
-        // Detectar si el JSON es un arreglo directo o viene envuelto en un objeto (ej. datos.productos o datos.data)
         const listaCruda = Array.isArray(datos)
           ? datos
-          : (datos.productos || datos.data || datos.items || datos.inventario || Object.values(datos).find(val => Array.isArray(val)) || []);
+          : (datos.items || datos.productos || datos.data || []);
 
-        // Filtrar solo prendas con Stock > 0
-        inventarioCompleto = listaCruda.filter(item => Number(item.Stock) > 0);
+        inventarioCompleto = listaCruda.filter(item => Number(item.stock) > 0);
         aplicarFiltros();
       } catch (error) {
         console.error(error);
@@ -421,16 +416,19 @@
       const tallaSeleccionada = filtroTalla.value;
 
       const filtrados = inventarioCompleto.filter(prenda => {
-        const coincideCat = categoriaActual === "Todas" || 
-                            (prenda.Categoría && prenda.Categoría.toLowerCase() === categoriaActual.toLowerCase());
-        
-        const tallasPrenda = String(prenda.Talla || "").split(",").map(t => t.trim().toUpperCase());
-        const coincideTalla = tallaSeleccionada === "Todas" || tallasPrenda.includes(tallaSeleccionada.toUpperCase());
+        const catPrenda = String(prenda.categoria || "").trim().toLowerCase();
+        const coincideCat = categoriaActual === "Todas" || catPrenda === categoriaActual.toLowerCase();
 
-        const coincideTexto = !texto || 
-                              (prenda.Nombre && prenda.Nombre.toLowerCase().includes(texto)) ||
-                              (prenda.Color && prenda.Color.toLowerCase().includes(texto)) ||
-                              (prenda.ID && prenda.ID.toLowerCase().includes(texto));
+        const listaTallas = Array.isArray(prenda.tallas)
+          ? prenda.tallas.map(t => String(t).trim().toUpperCase())
+          : String(prenda.tallas || "").split(",").map(t => t.trim().toUpperCase());
+
+        const coincideTalla = tallaSeleccionada === "Todas" || listaTallas.includes(tallaSeleccionada.toUpperCase());
+
+        const coincideTexto = !texto ||
+          String(prenda.nombre || "").toLowerCase().includes(texto) ||
+          String(prenda.color || "").toLowerCase().includes(texto) ||
+          String(prenda.codigo || "").toLowerCase().includes(texto);
 
         return coincideCat && coincideTalla && coincideTexto;
       });
@@ -445,22 +443,19 @@
       }
 
       gridCatalogo.innerHTML = lista.map(prenda => {
-        const esNuevo = String(prenda.Nuevo || "").toLowerCase() === "si" || 
-                        String(prenda.Nuevo || "").toLowerCase() === "sí" || 
-                        prenda.Nuevo === true;
-        
-        const tallasFormateadas = String(prenda.Talla || "").split(",").map(t => t.trim()).join(" · ");
-        const imagen = prenda.Enlace_Portada || (prenda.fotos && prenda.fotos[0]) || "";
+        const esNuevo = prenda.nuevo === true || String(prenda.nuevo || "").toLowerCase() === "si" || String(prenda.nuevo || "").toLowerCase() === "sí";
+        const tallasFormateadas = Array.isArray(prenda.tallas) ? prenda.tallas.join(" · ") : String(prenda.tallas || "");
+        const imagen = prenda.portada || (Array.isArray(prenda.galeria) && prenda.galeria[0]) || "";
 
         return `
-          <a href="detallePrenda.html?id=${encodeURIComponent(prenda.ID)}" class="tarjeta-prenda">
+          <a href="detallePrenda.html?id=${encodeURIComponent(prenda.codigo)}" class="tarjeta-prenda">
             <div class="contenedor-imagen">
               ${esNuevo ? '<span class="etiqueta-nuevo">Nuevo</span>' : ''}
-              <img src="${imagen}" alt="${prenda.Nombre}" loading="lazy">
+              <img src="${imagen}" alt="${prenda.nombre}" loading="lazy">
             </div>
             <div class="info-prenda">
-              <h2 class="nombre-prenda">${prenda.Nombre}</h2>
-              <p class="precio-prenda">C$${Number(prenda.Precio).toLocaleString('es-NI')}</p>
+              <h2 class="nombre-prenda">${prenda.nombre}</h2>
+              <p class="precio-prenda">C$${Number(prenda.precio).toLocaleString('es-NI')}</p>
               <div class="disponibilidad-prenda">
                 <span class="punto-verde"></span>
                 <span>Disponible · ${tallasFormateadas}</span>
@@ -471,16 +466,12 @@
       }).join("");
     }
 
-    // Eventos
     botonesCat.forEach(btn => {
       btn.addEventListener("click", () => {
         categoriaActual = btn.dataset.cat;
         actualizarUIcategoria(categoriaActual);
-        
-        // Actualizar URL sin recargar página
         const nuevaUrl = categoriaActual === "Todas" ? "catalogo.html" : `catalogo.html?categoria=${encodeURIComponent(categoriaActual)}`;
         window.history.replaceState({}, "", nuevaUrl);
-        
         aplicarFiltros();
       });
     });
@@ -488,7 +479,6 @@
     buscador.addEventListener("input", aplicarFiltros);
     filtroTalla.addEventListener("change", aplicarFiltros);
 
-    // Inicializar
     leerParametroURL();
     cargarCatalogo();
   </script>
