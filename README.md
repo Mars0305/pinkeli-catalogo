@@ -84,5 +84,5 @@ pinkeli-catalogo/
 ---
 
 <div align="center">
-  <sub>Desarrollado para <strong>Pinkeli</strong> · Masaya, Nicaragua</sub>
+  <sub>Desarrollado por <strong>Mars</strong></sub>
 </div>
