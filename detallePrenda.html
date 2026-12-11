@@ -483,7 +483,11 @@
 
       try {
         const res = await fetch(API_URL);
-        const inventario = await res.json();
+        const datos = await res.json();
+        const inventario = Array.isArray(datos)
+          ? datos
+          : (datos.productos || datos.data || datos.items || datos.inventario || Object.values(datos).find(val => Array.isArray(val)) || []);
+
         prendaActual = inventario.find(p => String(p.ID).trim().toLowerCase() === idBuscado.trim().toLowerCase());
 
         if (!prendaActual) {
@@ -498,7 +502,7 @@
         contenidoProducto.innerHTML = `<p>Error al cargar la información de la prenda.</p>`;
       }
     }
-
+    
     function renderizarDetalle(prenda) {
       document.title = `Pinkeli | ${prenda.Nombre}`;
 
