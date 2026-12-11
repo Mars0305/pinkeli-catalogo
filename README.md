@@ -13,7 +13,6 @@
 **Moda y estilo desde Masaya, Nicaragua**
 
 [![Instagram](https://img.shields.io/badge/Instagram-%40pinkeli__store-580e13?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pinkeli_store/)
-[![WhatsApp](https://img.shields.io/badge/Pedidos-WhatsApp-3d070a?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/50582041460)
 [![Catálogo en Vivo](https://img.shields.io/badge/Catálogo-En%20Vivo-8b1820?style=for-the-badge&logo=githubpages&logoColor=white)](https://mars0305.github.io/pinkeli-catalogo/)
 
 </div>
