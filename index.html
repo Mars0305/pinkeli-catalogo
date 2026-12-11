@@ -1,619 +1,422 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pinkeli</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinkeli | Nueva Colección</title>
+  
+  <!-- Tipografías Google Fonts: Great Vibes (cursiva estilo logo) + Poppins (lectura limpia) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --wine-dark: #3d070a;
-      --wine-main: #580e13;
-      --wine-card: #2a0507;
-      --cream: #fff9f5;
-      --cream-muted: rgba(255, 249, 245, 0.78);
-      --border-soft: rgba(255, 249, 245, 0.18);
-      --wa: #16a34a;
-      --wa-hover: #15803d;
+      --vino-oscuro: #3d070a;
+      --vino-principal: #580e13;
+      --vino-suave: #75161d;
+      --crema: #fff9f5;
+      --rosa-suave: #f3c6cc;
+      --dorado-sutil: #e5c3b3;
     }
 
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
     }
 
     body {
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-      background: radial-gradient(circle at top, #6b1218 0%, var(--wine-main) 45%, var(--wine-dark) 100%);
-      color: var(--cream);
+      background-color: var(--vino-oscuro);
+      color: var(--crema);
+      font-family: 'Poppins', sans-serif;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      padding: 18px 14px 36px;
+      overflow-x: hidden;
     }
 
-    .app {
-      width: 100%;
-      max-width: 440px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
+    /* ================= HEADER SUPERIOR ================= */
     header {
+      background-color: var(--vino-oscuro);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 249, 245, 0.08);
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: var(--crema);
+      text-decoration: none;
+      letter-spacing: 1px;
+      line-height: 1;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    .nav-principal {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-principal a {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: var(--crema);
+      text-decoration: none;
+      transition: color 0.3s ease, transform 0.2s ease;
+    }
+
+    .nav-principal a:hover,
+    .nav-principal a.activo {
+      color: var(--rosa-suave);
+      transform: translateY(-2px);
+    }
+
+    /* ================= BARRA DE CATEGORÍAS ================= */
+    .barra-categorias {
+      background-color: var(--vino-principal);
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-top: 1px solid rgba(255, 249, 245, 0.12);
+      border-bottom: 1px solid rgba(255, 249, 245, 0.12);
+    }
+
+    .barra-categorias a {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      color: var(--crema);
+      text-decoration: none;
       text-align: center;
-      margin-bottom: 14px;
+      padding: 0.65rem 0.5rem;
+      border-right: 1px solid rgba(255, 249, 245, 0.08);
+      transition: background-color 0.3s ease, color 0.3s ease;
     }
 
-    header h1 {
-      font-family: "Alex Brush", "Cormorant Garamond", cursive;
-      font-size: 4.2rem;
-      font-weight: 400;
-      color: var(--cream);
-      line-height: 0.95;
-      letter-spacing: 0.02em;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    .barra-categorias a:last-child {
+      border-right: none;
     }
 
-    .controls {
-      width: 100%;
+    .barra-categorias a:hover {
+      background-color: var(--vino-suave);
+      color: var(--rosa-suave);
+    }
+
+    /* ================= SECCIÓN HERO PRINCIPAL ================= */
+    .hero {
+      position: relative;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      min-height: 540px;
+      background-color: var(--vino-principal);
+      /* Carga primero desde assets local y usa Drive como respaldo */
+      background-image: 
+        linear-gradient(to right, rgba(61, 7, 10, 0.72), rgba(88, 14, 19, 0.55)),
+        url('assets/fondo-001.jpeg'),
+        url('https://lh3.googleusercontent.com/d/1HfY2AuaYb-tTgJpVtuWR9IKJoOkqDlFG=w1600');
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .hero-texto {
+      padding: 3.5rem 2rem 3.5rem 12%;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .controls input {
-      width: 100%;
-      padding: 11px 15px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.1);
-      color: var(--cream);
-      font-size: 0.92rem;
-      outline: none;
-      backdrop-filter: blur(6px);
-    }
-
-    .controls input::placeholder {
-      color: var(--cream-muted);
-    }
-
-    .controls input:focus {
-      border-color: rgba(255, 249, 245, 0.5);
-      background: rgba(255, 255, 255, 0.15);
-    }
-
-    .filter-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .controls select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-soft);
-      background: rgba(42, 5, 7, 0.75);
-      color: var(--cream);
-      font-size: 0.85rem;
-      outline: none;
-      cursor: pointer;
-    }
-
-    /* Contenedor estilo Historia de Instagram */
-    .story-stage {
-      position: relative;
-      width: 100%;
-      display: flex;
-      align-items: center;
       justify-content: center;
+      align-items: flex-start;
+      z-index: 2;
     }
 
-    .story-card {
+    .hero-titulo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4.5rem;
+      line-height: 1.05;
+      font-weight: 400;
+      color: var(--crema);
+      margin-bottom: 0.5rem;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-subtitulo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--rosa-suave);
+      margin-bottom: 2.2rem;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-coleccion {
+      display: inline-block;
+      background-color: var(--crema);
+      color: var(--vino-oscuro);
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.1rem;
+      padding: 0.65rem 2.6rem;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      border: 2px solid var(--crema);
+      transition: all 0.3s ease;
+    }
+
+    .btn-coleccion:hover {
+      background-color: transparent;
+      color: var(--crema);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ================= COLLAGE DIAGONAL DE 3 FOTOS ================= */
+    .hero-galeria {
+      display: flex;
+      height: 100%;
+      width: 108%;
+      margin-left: -4%;
       position: relative;
-      width: 100%;
-      aspect-ratio: 9 / 14;
-      max-height: 68vh;
-      background: var(--wine-card);
-      border-radius: 22px;
-      overflow: hidden;
-      border: 1px solid var(--border-soft);
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
-      user-select: none;
+      z-index: 1;
     }
 
-    .story-card img {
-      width: 100%;
+    .panel-foto {
+      flex: 1;
+      height: 100%;
+      overflow: hidden;
+      position: relative;
+      transform: skewX(-11deg);
+      border-left: 4px solid var(--crema);
+      box-shadow: -6px 0 18px rgba(0, 0, 0, 0.35);
+      background-color: var(--vino-oscuro);
+    }
+
+    .panel-foto img {
+      width: 132%;
       height: 100%;
       object-fit: cover;
-      display: block;
+      object-position: center top;
+      transform: skewX(11deg) translateX(-12%);
+      transition: transform 0.5s ease;
     }
 
-    /* Barras de progreso superiores */
-    .progress-bars {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      right: 10px;
+    .panel-foto:hover img {
+      transform: skewX(11deg) translateX(-12%) scale(1.05);
+    }
+
+    /* ================= PIE / BANNER DE CONTACTO ================= */
+    footer {
+      background-color: var(--vino-oscuro);
+      padding: 1.8rem 5% 2.2rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 249, 245, 0.12);
+    }
+
+    .footer-mensaje {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.15rem;
+      color: var(--crema);
+      margin-bottom: 1.2rem;
+      line-height: 1.3;
+    }
+
+    .footer-botones {
       display: flex;
-      gap: 4px;
-      z-index: 5;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
     }
 
-    .progress-track {
-      flex: 1;
-      height: 3px;
-      background: rgba(255, 255, 255, 0.3);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: #ffffff;
-      border-radius: 999px;
-    }
-
-    /* Degradado inferior sobre la foto */
-    .story-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 56px 18px 18px;
-      background: linear-gradient(to top, rgba(20, 2, 4, 0.92) 0%, rgba(20, 2, 4, 0.55) 55%, transparent 100%);
-      z-index: 4;
-      pointer-events: none;
-    }
-
-    .badges-row {
-      display: flex;
-      gap: 6px;
-      align-items: center;
-      margin-bottom: 6px;
-    }
-
-    .story-badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: rgba(255, 249, 245, 0.16);
-      color: var(--cream);
-    }
-
-    .badge-new {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: #e11d48;
-      color: #ffffff;
-    }
-
-    .story-title {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-size: 1.55rem;
-      font-weight: 700;
-      line-height: 1.15;
-      color: #ffffff;
-      margin-bottom: 4px;
-    }
-
-    .story-meta {
-      font-size: 0.9rem;
-      color: var(--cream-muted);
-      margin-bottom: 6px;
-    }
-
-    .story-price {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    /* Zonas táctiles invisibles para avanzar/retroceder */
-    .tap-zone {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 38%;
-      z-index: 6;
-      cursor: pointer;
-    }
-
-    .tap-prev { left: 0; }
-    .tap-next { right: 0; width: 62%; }
-
-    /* Flechas de navegación: ocultas en móvil, visibles en PC */
-    .nav-btn {
-      display: none;
-    }
-
-    @media (min-width: 768px) {
-      .app {
-        max-width: 520px;
-      }
-
-      .story-card {
-        max-width: 400px;
-      }
-
-      .nav-btn {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 42px;
-        height: 42px;
-        border-radius: 50%;
-        border: 1px solid var(--border-soft);
-        background: rgba(42, 5, 7, 0.85);
-        color: var(--cream);
-        font-size: 1.2rem;
-        cursor: pointer;
-        z-index: 10;
-        transition: background 0.15s ease, transform 0.15s ease;
-      }
-
-      .nav-btn:hover {
-        background: rgba(255, 249, 245, 0.2);
-        transform: translateY(-50%) scale(1.06);
-      }
-
-      .nav-prev { left: 0; }
-      .nav-next { right: 0; }
-    }
-
-    /* Botón Contactar debajo del slide */
-    .cta-wrap {
-      width: 100%;
-      max-width: 400px;
-      margin-top: 14px;
-    }
-
-    .btn-contact {
-      display: flex;
+    .btn-social {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 999px;
-      background: var(--wa);
-      color: #ffffff;
+      min-width: 190px;
+      padding: 0.55rem 2rem;
+      border-radius: 50px;
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.95rem;
       text-decoration: none;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.01em;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-      transition: background 0.15s ease, transform 0.12s ease;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
     }
 
-    .btn-contact:hover {
-      background: var(--wa-hover);
-      transform: translateY(-1px);
+    .btn-whatsapp {
+      background-color: var(--crema);
+      color: var(--vino-oscuro);
+      border: 2px solid var(--crema);
     }
 
-    .counter {
-      text-align: center;
-      font-size: 0.8rem;
-      color: var(--cream-muted);
-      margin-top: 8px;
+    .btn-whatsapp:hover {
+      background-color: var(--rosa-suave);
+      border-color: var(--rosa-suave);
+      transform: translateY(-2px);
     }
 
-    .status-msg {
-      text-align: center;
-      color: var(--cream-muted);
-      padding: 48px 16px;
-      font-size: 0.98rem;
+    .btn-instagram {
+      background-color: var(--vino-suave);
+      color: var(--crema);
+      border: 2px solid var(--rosa-suave);
+    }
+
+    .btn-instagram:hover {
+      background-color: var(--rosa-suave);
+      color: var(--vino-oscuro);
+      transform: translateY(-2px);
+    }
+
+    /* ================= RESPONSIVE (CELULARES Y TABLETS) ================= */
+    @media (max-width: 960px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-texto {
+        padding: 3rem 6%;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-galeria {
+        width: 100%;
+        margin-left: 0;
+        height: 360px;
+      }
+
+      .panel-foto {
+        transform: none;
+        border-left: 2px solid var(--crema);
+      }
+
+      .panel-foto:first-child {
+        border-left: none;
+      }
+
+      .panel-foto img {
+        width: 100%;
+        transform: none;
+      }
+
+      .panel-foto:hover img {
+        transform: scale(1.05);
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .nav-principal {
+        gap: 1.3rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .barra-categorias {
+        display: flex;
+        overflow-x: auto;
+        white-space: nowrap;
+        scrollbar-width: none;
+      }
+
+      .barra-categorias::-webkit-scrollbar {
+        display: none;
+      }
+
+      .barra-categorias a {
+        flex: 0 0 auto;
+        padding: 0.6rem 1.2rem;
+      }
+
+      .hero-titulo {
+        font-size: 3.6rem;
+      }
+
+      .footer-mensaje {
+        font-size: 1.75rem;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <h1>Pinkeli</h1>
-    </header>
 
-    <div class="controls">
-      <input type="search" id="searchInput" placeholder="Buscar prenda o color..." />
-      <div class="filter-row">
-        <select id="categoryFilter">
-          <option value="">Categorías</option>
-        </select>
-        <select id="sizeFilter">
-          <option value="">Tallas</option>
-        </select>
-      </div>
+  <!-- ENCABEZADO -->
+  <header>
+    <a href="index.html" class="logo">Pinkeli</a>
+    <nav class="nav-principal">
+      <a href="index.html" class="activo">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="#contacto">Cotizar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <!-- BARRA DE CATEGORÍAS -->
+  <nav class="barra-categorias" aria-label="Categorías de prendas">
+    <a href="catalogo.html?categoria=Blusas">Blusas</a>
+    <a href="catalogo.html?categoria=Body">Body</a>
+    <a href="catalogo.html?categoria=Conjunto">Conjunto</a>
+    <a href="catalogo.html?categoria=Top">Top</a>
+    <a href="catalogo.html?categoria=Vestidos">Vestidos</a>
+    <a href="catalogo.html?categoria=Faldas">Faldas</a>
+    <a href="catalogo.html?categoria=Shorts">Shorts</a>
+  </nav>
+
+  <!-- SECCIÓN PRINCIPAL (HERO) -->
+  <main class="hero">
+    <div class="hero-texto">
+      <h1 class="hero-titulo">Nueva<br>Colección</h1>
+      <p class="hero-subtitulo">Navidad a la moda</p>
+      <a href="catalogo.html" class="btn-coleccion">Ver la colección</a>
     </div>
 
-    <div id="statusMsg" class="status-msg">Cargando prendas...</div>
-
-    <div id="storySection" style="display: none; width: 100%; flex-direction: column; align-items: center;">
-      <div class="story-stage">
-        <button class="nav-btn nav-prev" id="btnPrev" aria-label="Anterior">&#10094;</button>
-
-        <div class="story-card" id="storyCard">
-          <div class="progress-bars" id="progressBars"></div>
-
-          <div class="tap-zone tap-prev" id="tapPrev"></div>
-          <div class="tap-zone tap-next" id="tapNext"></div>
-
-          <img id="storyImg" src="" alt="" />
-
-          <div class="story-overlay">
-            <div class="badges-row">
-              <span class="story-badge" id="storyCat"></span>
-              <span class="badge-new" id="storyNew" style="display:none;">Nuevo Drop</span>
-            </div>
-            <div class="story-title" id="storyTitle"></div>
-            <div class="story-meta" id="storyMeta"></div>
-            <div class="story-price" id="storyPrice"></div>
-          </div>
-        </div>
-
-        <button class="nav-btn nav-next" id="btnNext" aria-label="Siguiente">&#10095;</button>
+    <div class="hero-galeria">
+      <!-- Foto 1: PK-006 Conjunto Polka Dot Café -->
+      <div class="panel-foto">
+        <img 
+          src="assets/hero-1.jpeg" 
+          onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/12ipO97z4HVoJ-Gqfw2ZS7ylPBYLsfpjk=w1000';" 
+          alt="Conjunto Polka Dot Café">
       </div>
 
-      <div class="cta-wrap">
-        <a class="btn-contact" id="btnContact" href="#" target="_blank" rel="noopener">
-          Contactar
-        </a>
-        <div class="counter" id="slideCounter"></div>
+      <!-- Foto 2: PK-007 Vestido de Tirantes Rosa -->
+      <div class="panel-foto">
+        <img 
+          src="assets/hero-2.jpeg" 
+          onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1mgwLOwnUUkt3MMEGXLNuTA6UYZDC9dGk=w1000';" 
+          alt="Vestido de Tirantes Rosa">
+      </div>
+
+      <!-- Foto 3: PK-015 Conjunto Blanco -->
+      <div class="panel-foto">
+        <img 
+          src="assets/hero-3.jpeg" 
+          onerror="this.onerror=null; this.src='https://lh3.googleusercontent.com/d/1pRktAUFaSgFBQy0yeRybLtj02h710FqU=w1000';" 
+          alt="Conjunto Blanco">
       </div>
     </div>
-  </div>
+  </main>
 
-  <script>
-    const API_URL = "https://script.google.com/macros/s/AKfycbxHPhwBEuHeqWYd28lTYFX0V0LSZdGUcYwng4EmMo0khvMiBKC30gDY_4Ge12dP00-Ggw/exec";
-    const WHATSAPP_NUMBER = "50582041460";
-    const SLIDE_DURATION = 5000;
+  <!-- PIE DE PÁGINA / CONTACTO -->
+  <footer id="contacto">
+    <p class="footer-mensaje">
+      ¿Te gusta lo que ves? Escríbenos y envíanos captura, y te diremos si hay en stock y de tu talla
+    </p>
+    <div class="footer-botones">
+      <!-- Reemplaza 50500000000 con el número real de WhatsApp de Pinkeli -->
+      <a href="https://wa.me/50582041460?text=Hola%20Pinkeli%2C%20me%20interesa%20consultar%20por%20una%20prenda" target="_blank" rel="noopener" class="btn-social btn-whatsapp">
+        WhatsApp
+      </a>
+      <a href="https://www.instagram.com/pinkeli_store/" target="_blank" rel="noopener" class="btn-social btn-instagram">
+        Instagram
+      </a>
+    </div>
+  </footer>
 
-    let allProducts = [];
-    let filteredProducts = [];
-    let currentIndex = 0;
-    let rafId = null;
-    let startTime = null;
-    let elapsedBeforePause = 0;
-    let isPaused = false;
-
-    const statusEl = document.getElementById("statusMsg");
-    const storySection = document.getElementById("storySection");
-    const storyCard = document.getElementById("storyCard");
-    const progressBarsEl = document.getElementById("progressBars");
-    const storyImg = document.getElementById("storyImg");
-    const storyCat = document.getElementById("storyCat");
-    const storyNew = document.getElementById("storyNew");
-    const storyTitle = document.getElementById("storyTitle");
-    const storyMeta = document.getElementById("storyMeta");
-    const storyPrice = document.getElementById("storyPrice");
-    const btnContact = document.getElementById("btnContact");
-    const slideCounter = document.getElementById("slideCounter");
-
-    const searchEl = document.getElementById("searchInput");
-    const catEl = document.getElementById("categoryFilter");
-    const sizeEl = document.getElementById("sizeFilter");
-
-    function buildWhatsAppLink(item) {
-      const text = `Hola! Me interesa esta prenda de Pinkeli:\n• Prenda: ${item.nombre}\n• Talla: ${item.talla || "N/A"}\n• Color: ${item.color || "N/A"}\n• Precio: C$ ${item.precio}`;
-      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-    }
-
-    function populateFilters(items) {
-      const categories = [...new Set(items.map(p => p.categoria).filter(Boolean))].sort();
-      const sizes = [...new Set(items.map(p => p.talla).filter(Boolean))].sort();
-
-      categories.forEach(cat => {
-        const opt = document.createElement("option");
-        opt.value = cat;
-        opt.textContent = cat;
-        catEl.appendChild(opt);
-      });
-
-      sizes.forEach(sz => {
-        const opt = document.createElement("option");
-        opt.value = sz;
-        opt.textContent = `Talla ${sz}`;
-        sizeEl.appendChild(opt);
-      });
-    }
-
-    function buildProgressBars() {
-      progressBarsEl.innerHTML = "";
-      filteredProducts.forEach((_, idx) => {
-        const track = document.createElement("div");
-        track.className = "progress-track";
-        const fill = document.createElement("div");
-        fill.className = "progress-fill";
-        fill.id = `fill-${idx}`;
-        track.appendChild(fill);
-        progressBarsEl.appendChild(track);
-      });
-    }
-
-    function updateProgressVisuals(currentPct) {
-      filteredProducts.forEach((_, idx) => {
-        const fill = document.getElementById(`fill-${idx}`);
-        if (!fill) return;
-        if (idx < currentIndex) {
-          fill.style.width = "100%";
-        } else if (idx === currentIndex) {
-          fill.style.width = `${Math.min(100, Math.max(0, currentPct))}%`;
-        } else {
-          fill.style.width = "0%";
-        }
-      });
-    }
-
-    function stopTimer() {
-      if (rafId) {
-        cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    }
-
-    function startTimer() {
-      stopTimer();
-      startTime = performance.now() - elapsedBeforePause;
-
-      function tick(now) {
-        if (isPaused) return;
-        const elapsed = now - startTime;
-        const pct = (elapsed / SLIDE_DURATION) * 100;
-        updateProgressVisuals(pct);
-
-        if (elapsed >= SLIDE_DURATION) {
-          elapsedBeforePause = 0;
-          nextSlide();
-        } else {
-          rafId = requestAnimationFrame(tick);
-        }
-      }
-
-      rafId = requestAnimationFrame(tick);
-    }
-
-    function showSlide(index) {
-      if (filteredProducts.length === 0) return;
-
-      if (index >= filteredProducts.length) {
-        currentIndex = 0;
-      } else if (index < 0) {
-        currentIndex = filteredProducts.length - 1;
-      } else {
-        currentIndex = index;
-      }
-
-      elapsedBeforePause = 0;
-      const item = filteredProducts[currentIndex];
-
-      storyImg.src = item.imagen || "";
-      storyImg.alt = item.nombre;
-      storyCat.textContent = item.categoria || "Pinkeli";
-      storyNew.style.display = item.nuevo ? "inline-block" : "none";
-      storyTitle.textContent = item.nombre;
-      storyMeta.textContent = `Talla: ${item.talla || "-"} · Color: ${item.color || "-"}`;
-      storyPrice.textContent = `C$ ${Number(item.precio).toLocaleString("es-NI")}`;
-      btnContact.href = buildWhatsAppLink(item);
-      slideCounter.textContent = `${currentIndex + 1} de ${filteredProducts.length}`;
-
-      updateProgressVisuals(0);
-      startTimer();
-    }
-
-    function nextSlide() {
-      showSlide(currentIndex + 1);
-    }
-
-    function prevSlide() {
-      showSlide(currentIndex - 1);
-    }
-
-    function applyFilters() {
-      const q = searchEl.value.trim().toLowerCase();
-      const selectedCat = catEl.value;
-      const selectedSize = sizeEl.value;
-
-      filteredProducts = allProducts.filter(p => {
-        const matchesQuery =
-          !q ||
-          p.nombre.toLowerCase().includes(q) ||
-          p.color.toLowerCase().includes(q);
-        const matchesCat = !selectedCat || p.categoria === selectedCat;
-        const matchesSize = !selectedSize || p.talla === selectedSize;
-        return matchesQuery && matchesCat && matchesSize;
-      });
-
-      stopTimer();
-
-      if (filteredProducts.length === 0) {
-        storySection.style.display = "none";
-        statusEl.textContent = "No se encontraron prendas con esos filtros.";
-        statusEl.style.display = "block";
-        return;
-      }
-
-      statusEl.style.display = "none";
-      storySection.style.display = "flex";
-      buildProgressBars();
-      showSlide(0);
-    }
-
-    document.getElementById("btnPrev").addEventListener("click", prevSlide);
-    document.getElementById("btnNext").addEventListener("click", nextSlide);
-    document.getElementById("tapPrev").addEventListener("click", prevSlide);
-    document.getElementById("tapNext").addEventListener("click", nextSlide);
-
-    storyCard.addEventListener("pointerdown", () => {
-      isPaused = true;
-      elapsedBeforePause = performance.now() - startTime;
-      stopTimer();
-    });
-
-    storyCard.addEventListener("pointerup", () => {
-      if (!isPaused) return;
-      isPaused = false;
-      startTimer();
-    });
-
-    storyCard.addEventListener("pointerleave", () => {
-      if (!isPaused) return;
-      isPaused = false;
-      startTimer();
-    });
-
-    document.addEventListener("keydown", (e) => {
-      if (document.activeElement === searchEl) return;
-      if (e.key === "ArrowRight") nextSlide();
-      if (e.key === "ArrowLeft") prevSlide();
-    });
-
-    let touchStartX = 0;
-    storyCard.addEventListener("touchstart", (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-    }, { passive: true });
-
-    storyCard.addEventListener("touchend", (e) => {
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 45) {
-        if (diff < 0) nextSlide();
-        else prevSlide();
-      }
-    }, { passive: true });
-
-    searchEl.addEventListener("input", applyFilters);
-    catEl.addEventListener("change", applyFilters);
-    sizeEl.addEventListener("change", applyFilters);
-
-    async function loadCatalog() {
-      try {
-        const res = await fetch(API_URL);
-        if (!res.ok) throw new Error("Error al consultar inventario");
-        const data = await res.json();
-        allProducts = data.filter(item => Number(item.stock) > 0 && item.nombre);
-        populateFilters(allProducts);
-        applyFilters();
-      } catch (err) {
-        statusEl.textContent = "No se pudo cargar el catálogo en este momento.";
-        console.error(err);
-      }
-    }
-
-    loadCatalog();
-  </script>
 </body>
 </html>
