@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinkeli | Catálogo</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --vino-oscuro: #3d070a;
+      --vino-principal: #580e13;
+      --vino-suave: #75161d;
+      --crema: #fff9f5;
+      --rosa-suave: #f3c6cc;
+      --verde-stock: #4ade80;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--vino-oscuro);
+      color: var(--crema);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= HEADER Y NAVEGACIÓN ================= */
+    header {
+      background-color: var(--vino-oscuro);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 249, 245, 0.08);
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: var(--crema);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-principal {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-principal a {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: var(--crema);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-principal a:hover,
+    .nav-principal a.activo {
+      color: var(--rosa-suave);
+    }
+
+    /* ================= BARRA DE CATEGORÍAS ================= */
+    .barra-categorias {
+      background-color: var(--vino-principal);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255, 249, 245, 0.12);
+      border-bottom: 1px solid rgba(255, 249, 245, 0.12);
+    }
+
+    .btn-cat {
+      background: none;
+      border: none;
+      border-right: 1px solid rgba(255, 249, 245, 0.08);
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.75rem;
+      color: var(--crema);
+      padding: 0.6rem 1.4rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-cat:last-child {
+      border-right: none;
+    }
+
+    .btn-cat:hover,
+    .btn-cat.activa {
+      background-color: var(--vino-suave);
+      color: var(--rosa-suave);
+    }
+
+    /* ================= CONTROLES DE FILTRO ================= */
+    .contenedor-principal {
+      width: 92%;
+      max-width: 1320px;
+      margin: 2rem auto 4rem;
+      flex: 1;
+    }
+
+    .barra-filtros {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.2rem;
+      border-bottom: 1px solid rgba(255, 249, 245, 0.12);
+    }
+
+    .titulo-seccion {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8rem;
+      font-weight: 400;
+      color: var(--crema);
+    }
+
+    .controles-inputs {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input-filtro,
+    .select-filtro {
+      background-color: var(--vino-principal);
+      color: var(--crema);
+      border: 1px solid rgba(255, 249, 245, 0.25);
+      border-radius: 50px;
+      padding: 0.6rem 1.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    .input-filtro::placeholder {
+      color: rgba(255, 249, 245, 0.6);
+    }
+
+    .input-filtro:focus,
+    .select-filtro:focus {
+      border-color: var(--rosa-suave);
+    }
+
+    /* ================= GRID DE PRENDAS ================= */
+    .grid-catalogo {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.8rem 1.4rem;
+    }
+
+    .tarjeta-prenda {
+      text-decoration: none;
+      color: var(--crema);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s ease;
+    }
+
+    .tarjeta-prenda:hover {
+      transform: translateY(-4px);
+    }
+
+    .contenedor-imagen {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background-color: var(--vino-principal);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .contenedor-imagen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transition: transform 0.45s ease;
+    }
+
+    .tarjeta-prenda:hover .contenedor-imagen img {
+      transform: scale(1.05);
+    }
+
+    .etiqueta-nuevo {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: var(--crema);
+      color: var(--vino-oscuro);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    }
+
+    .info-prenda {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .nombre-prenda {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--crema);
+    }
+
+    .precio-prenda {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--rosa-suave);
+    }
+
+    .disponibilidad-prenda {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: rgba(255, 249, 245, 0.85);
+      margin-top: 0.1rem;
+    }
+
+    .punto-verde {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--verde-stock);
+      display: inline-block;
+    }
+
+    .estado-mensaje {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 4rem 1rem;
+      font-size: 1.1rem;
+      color: var(--rosa-suave);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      background-color: var(--vino-oscuro);
+      padding: 1.5rem 5%;
+      text-align: center;
+      border-top: 1px solid rgba(255, 249, 245, 0.12);
+      font-size: 0.85rem;
+      color: rgba(255, 249, 245, 0.7);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .grid-catalogo {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        flex-direction: column;
+      }
+
+      .barra-categorias {
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        scrollbar-width: none;
+      }
+
+      .barra-categorias::-webkit-scrollbar {
+        display: none;
+      }
+
+      .btn-cat {
+        flex: 0 0 auto;
+        font-size: 1.55rem;
+        padding: 0.5rem 1rem;
+      }
+
+      .grid-catalogo {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.2rem 0.85rem;
+      }
+
+      .controles-inputs {
+        width: 100%;
+      }
+
+      .input-filtro,
+      .select-filtro {
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Pinkeli</a>
+    <nav class="nav-principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html" class="activo">Catálogo</a>
+      <a href="index.html#contacto">Cotizar</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <nav class="barra-categorias" id="barraCategorias">
+    <button class="btn-cat activa" data-cat="Todas">Todas</button>
+    <button class="btn-cat" data-cat="Blusas">Blusas</button>
+    <button class="btn-cat" data-cat="Body">Body</button>
+    <button class="btn-cat" data-cat="Conjunto">Conjunto</button>
+    <button class="btn-cat" data-cat="Top">Top</button>
+    <button class="btn-cat" data-cat="Vestidos">Vestidos</button>
+    <button class="btn-cat" data-cat="Faldas">Faldas</button>
+    <button class="btn-cat" data-cat="Shorts">Shorts</button>
+  </nav>
+
+  <main class="contenedor-principal">
+    <div class="barra-filtros">
+      <h1 class="titulo-seccion" id="tituloCategoria">Toda la Colección</h1>
+      <div class="controles-inputs">
+        <input type="text" id="buscador" class="input-filtro" placeholder="Buscar prenda o color...">
+        <select id="filtroTalla" class="select-filtro">
+          <option value="Todas">Todas las tallas</option>
+          <option value="XXS">Talla XXS</option>
+          <option value="XS">Talla XS</option>
+          <option value="S">Talla S</option>
+          <option value="M">Talla M</option>
+          <option value="L">Talla L</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="grid-catalogo" id="gridCatalogo">
+      <div class="estado-mensaje">Cargando prendas de Pinkeli...</div>
+    </section>
+  </main>
+
+  <footer>
+    Pinkeli Store &bull; Masaya, Nicaragua
+  </footer>
+
+  <script>
+    // PEGA AQUÍ LA URL DE TU WEB APP DE GOOGLE APPS SCRIPT
+    const API_URL = "https://script.google.com/macros/s/AKfycbxHPhwBEuHeqWYd28lTYFX0V0LSZdGUcYwng4EmMo0khvMiBKC30gDY_4Ge12dP00-Ggw/exec";
+
+    let inventarioCompleto = [];
+    let categoriaActual = "Todas";
+
+    const gridCatalogo = document.getElementById("gridCatalogo");
+    const buscador = document.getElementById("buscador");
+    const filtroTalla = document.getElementById("filtroTalla");
+    const tituloCategoria = document.getElementById("tituloCategoria");
+    const botonesCat = document.querySelectorAll(".btn-cat");
+
+    // Leer si viene una categoría desde index.html (?categoria=Vestidos)
+    function leerParametroURL() {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get("categoria");
+      if (catParam) {
+        categoriaActual = catParam;
+        actualizarUIcategoria(catParam);
+      }
+    }
+
+    function actualizarUIcategoria(cat) {
+      botonesCat.forEach(btn => {
+        btn.classList.toggle("activa", btn.dataset.cat.toLowerCase() === cat.toLowerCase());
+      });
+      tituloCategoria.textContent = cat === "Todas" ? "Toda la Colección" : cat;
+    }
+
+    async function cargarCatalogo() {
+      try {
+        const respuesta = await fetch(API_URL);
+        if (!respuesta.ok) throw new Error("Error de red");
+        const datos = await respuesta.json();
+        
+        // Filtrar solo prendas con Stock > 0
+        inventarioCompleto = datos.filter(item => Number(item.Stock) > 0);
+        aplicarFiltros();
+      } catch (error) {
+        console.error(error);
+        gridCatalogo.innerHTML = `<div class="estado-mensaje">No se pudo cargar el catálogo en este momento. Verifica la conexión o recarga la página.</div>`;
+      }
+    }
+
+    function aplicarFiltros() {
+      const texto = buscador.value.trim().toLowerCase();
+      const tallaSeleccionada = filtroTalla.value;
+
+      const filtrados = inventarioCompleto.filter(prenda => {
+        const coincideCat = categoriaActual === "Todas" || 
+                            (prenda.Categoría && prenda.Categoría.toLowerCase() === categoriaActual.toLowerCase());
+        
+        const tallasPrenda = String(prenda.Talla || "").split(",").map(t => t.trim().toUpperCase());
+        const coincideTalla = tallaSeleccionada === "Todas" || tallasPrenda.includes(tallaSeleccionada.toUpperCase());
+
+        const coincideTexto = !texto || 
+                              (prenda.Nombre && prenda.Nombre.toLowerCase().includes(texto)) ||
+                              (prenda.Color && prenda.Color.toLowerCase().includes(texto)) ||
+                              (prenda.ID && prenda.ID.toLowerCase().includes(texto));
+
+        return coincideCat && coincideTalla && coincideTexto;
+      });
+
+      renderizarPrendas(filtrados);
+    }
+
+    function renderizarPrendas(lista) {
+      if (lista.length === 0) {
+        gridCatalogo.innerHTML = `<div class="estado-mensaje">No encontramos prendas con esos filtros.</div>`;
+        return;
+      }
+
+      gridCatalogo.innerHTML = lista.map(prenda => {
+        const esNuevo = String(prenda.Nuevo || "").toLowerCase() === "si" || 
+                        String(prenda.Nuevo || "").toLowerCase() === "sí" || 
+                        prenda.Nuevo === true;
+        
+        const tallasFormateadas = String(prenda.Talla || "").split(",").map(t => t.trim()).join(" · ");
+        const imagen = prenda.Enlace_Portada || (prenda.fotos && prenda.fotos[0]) || "";
+
+        return `
+          <a href="detallePrenda.html?id=${encodeURIComponent(prenda.ID)}" class="tarjeta-prenda">
+            <div class="contenedor-imagen">
+              ${esNuevo ? '<span class="etiqueta-nuevo">Nuevo</span>' : ''}
+              <img src="${imagen}" alt="${prenda.Nombre}" loading="lazy">
+            </div>
+            <div class="info-prenda">
+              <h2 class="nombre-prenda">${prenda.Nombre}</h2>
+              <p class="precio-prenda">C$${Number(prenda.Precio).toLocaleString('es-NI')}</p>
+              <div class="disponibilidad-prenda">
+                <span class="punto-verde"></span>
+                <span>Disponible · ${tallasFormateadas}</span>
+              </div>
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    // Eventos
+    botonesCat.forEach(btn => {
+      btn.addEventListener("click", () => {
+        categoriaActual = btn.dataset.cat;
+        actualizarUIcategoria(categoriaActual);
+        
+        // Actualizar URL sin recargar página
+        const nuevaUrl = categoriaActual === "Todas" ? "catalogo.html" : `catalogo.html?categoria=${encodeURIComponent(categoriaActual)}`;
+        window.history.replaceState({}, "", nuevaUrl);
+        
+        aplicarFiltros();
+      });
+    });
+
+    buscador.addEventListener("input", aplicarFiltros);
+    filtroTalla.addEventListener("change", aplicarFiltros);
+
+    // Inicializar
+    leerParametroURL();
+    cargarCatalogo();
+  </script>
+</body>
+</html>
