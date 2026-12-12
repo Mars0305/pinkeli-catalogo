@@ -13,6 +13,7 @@
 **Moda y estilo desde Masaya, Nicaragua**
 
 [![Instagram](https://img.shields.io/badge/Instagram-%40pinkeli__store-580e13?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pinkeli_store/)
+[![WhatsApp](https://img.shields.io/badge/Pedidos-WhatsApp-3d070a?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/50582041460)
 [![Catálogo en Vivo](https://img.shields.io/badge/Catálogo-En%20Vivo-8b1820?style=for-the-badge&logo=githubpages&logoColor=white)](https://mars0305.github.io/pinkeli-catalogo/)
 
 </div>
@@ -61,27 +62,32 @@ El catálogo funciona con una arquitectura sin costo de servidor (**$0/mes**), c
 ## 📂 Estructura del Repositorio
 
 ```text
-pinkeli-catalogo/
-├── index.html      # Catálogo principal con buscador, filtros y enlace directo a WhatsApp
-└── README.md       # Documentación y guía visual del proyecto
+[App Escritorio Python / Panel Web Móvil]
+        │
+        ├──► Sube y optimiza fotos (IMG_001.jpg...) ──► Google Drive
+        ├──► Crea/actualiza fila de inventario ───────► Google Sheets
+        └──► Dispara ?accion=sincronizar ───────────► Google Apps Script (API JSON)
+                                                               │
+                                                               ▼
+                                                 [Catálogo Web (GitHub Pages)]
 ```
 
-<!-- IDEA A FUTURO: Cuando separes las vistas, documenta aquí los nuevos archivos:
-├── detalle.html    # Ficha individual con galería de fotos (IMG_1, IMG_2...) y detalles
-└── admin.html      # Panel privado para ajuste rápido de stock
--->
+## Estructura de Datos (Google Sheets)
 
----
+La hoja `Inventario` utiliza las siguientes columnas (`A:I`):
 
-## 🚀 Flujo de Actualización de Inventario
+| Columna | Campo | Descripción |
+| :--- | :--- | :--- |
+| **A** | `Código` | Identificador único correlativo (ej. `PK-001`) |
+| **B** | `Nombre` | Nombre comercial de la prenda |
+| **C** | `Categoría` | Clasificación en el catálogo |
+| **D** | `Color` | Variante o combinación de color |
+| **E** | `Talla` | Tallas disponibles separadas por coma (`S, M`) |
+| **F** | `Precio` | Precio en Córdobas (`C$`) |
+| **G** | `Stock` | Unidades disponibles (`0` oculta la prenda) |
+| **H** | `Portada` | URL directa de `IMG_001.jpg` |
+| **I** | `Nuevo` | Booleano (`TRUE` / `FALSE`) para insignia de novedad |
 
-1. Subir las fotografías de la prenda a su carpeta correspondiente en **Google Drive**.
-2. Registrar la prenda en **Google Sheets** con su `ID`, categoría, talla, precio y cantidad en `Stock`.
-3. Ejecutar **Catálogo > Sincronizar imágenes de Drive** desde la barra de menú de la hoja.
-4. Si la prenda pertenece a un lanzamiento reciente, activar la casilla **Nuevo** para priorizarla al inicio.
+## Despliegue
 
----
-
-<div align="center">
-  <sub>Desarrollado por <strong>Mars</strong></sub>
-</div>
+El sitio es 100% estático y se despliega automáticamente desde la rama `main` mediante **GitHub Pages**. Cualquier cambio en inventario o fotografías se refleja sin necesidad de volver a hacer `commit` en este repositorio.
