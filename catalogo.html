@@ -73,7 +73,7 @@
       color: var(--rosa-suave);
     }
 
-    /* ================= BARRA DE CATEGORÍAS ================= */
+    /* ================= BARRA DE CATEGORÍAS (ESCRITORIO) ================= */
     .barra-categorias {
       background-color: var(--vino-principal);
       display: flex;
@@ -124,11 +124,39 @@
       border-bottom: 1px solid rgba(255, 249, 245, 0.12);
     }
 
+    .titulo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
     .titulo-seccion {
       font-family: 'Great Vibes', cursive;
       font-size: 2.8rem;
       font-weight: 400;
       color: var(--crema);
+      line-height: 1.1;
+    }
+
+    .btn-pill-coleccion {
+      background-color: transparent;
+      color: var(--rosa-suave);
+      border: 1px solid var(--rosa-suave);
+      border-radius: 50px;
+      padding: 0.45rem 1.1rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-pill-coleccion.activa {
+      background-color: var(--crema);
+      color: var(--vino-oscuro);
+      border-color: var(--crema);
+      font-weight: 600;
     }
 
     .controles-inputs {
@@ -149,6 +177,11 @@
       font-size: 0.9rem;
       outline: none;
       transition: border-color 0.3s ease;
+    }
+
+    /* Desplegable de categoría solo visible en móvil */
+    .select-cat-movil {
+      display: none;
     }
 
     .input-filtro::placeholder {
@@ -252,6 +285,7 @@
       border-radius: 50%;
       background-color: var(--verde-stock);
       display: inline-block;
+      flex-shrink: 0;
     }
 
     .estado-mensaje {
@@ -260,6 +294,38 @@
       padding: 4rem 1rem;
       font-size: 1.1rem;
       color: var(--rosa-suave);
+    }
+
+    /* ================= BOTÓN MOSTRAR MÁS ================= */
+    .zona-mostrar-mas {
+      display: none;
+      text-align: center;
+      margin-top: 2.8rem;
+    }
+
+    .zona-mostrar-mas.visible {
+      display: block;
+    }
+
+    .btn-mostrar-mas {
+      background-color: var(--crema);
+      color: var(--vino-oscuro);
+      border: 2px solid var(--crema);
+      border-radius: 50px;
+      padding: 0.8rem 2.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      transition: all 0.25s ease;
+    }
+
+    .btn-mostrar-mas:hover {
+      background-color: transparent;
+      color: var(--crema);
+      transform: translateY(-2px);
     }
 
     /* ================= FOOTER ================= */
@@ -282,37 +348,85 @@
     @media (max-width: 680px) {
       header {
         flex-direction: column;
+        padding: 0.9rem 4%;
+        gap: 0.5rem;
       }
 
+      .logo {
+        font-size: 2.7rem;
+      }
+
+      .nav-principal {
+        gap: 1.2rem;
+      }
+
+      .nav-principal a {
+        font-size: 1.65rem;
+      }
+
+      /* Ocultar barra horizontal y mostrar desplegable en celular */
       .barra-categorias {
-        justify-content: flex-start;
-        overflow-x: auto;
-        flex-wrap: nowrap;
-        scrollbar-width: none;
-      }
-
-      .barra-categorias::-webkit-scrollbar {
         display: none;
       }
 
-      .btn-cat {
-        flex: 0 0 auto;
-        font-size: 1.55rem;
-        padding: 0.5rem 1rem;
+      .select-cat-movil {
+        display: block;
+      }
+
+      .contenedor-principal {
+        width: 94%;
+        margin: 1.2rem auto 3rem;
+      }
+
+      .barra-filtros {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.85rem;
+        margin-bottom: 1.4rem;
+        padding-bottom: 1rem;
+      }
+
+      .titulo-wrap {
+        justify-content: space-between;
+      }
+
+      .titulo-seccion {
+        font-size: 2.3rem;
+      }
+
+      .controles-inputs {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        width: 100%;
+      }
+
+      .input-filtro {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+
+      .select-filtro {
+        width: 100%;
+        padding: 0.55rem 0.9rem;
+        font-size: 0.85rem;
       }
 
       .grid-catalogo {
         grid-template-columns: repeat(2, 1fr);
-        gap: 1.2rem 0.85rem;
+        gap: 1.1rem 0.75rem;
       }
 
-      .controles-inputs {
-        width: 100%;
+      .nombre-prenda {
+        font-size: 0.8rem;
       }
 
-      .input-filtro,
-      .select-filtro {
-        flex: 1;
+      .precio-prenda {
+        font-size: 0.85rem;
+      }
+
+      .disponibilidad-prenda {
+        font-size: 0.72rem;
       }
     }
   </style>
@@ -329,6 +443,7 @@
     </nav>
   </header>
 
+  <!-- BARRA DE CATEGORÍAS (ESCRITORIO) -->
   <nav class="barra-categorias" id="barraCategorias">
     <button class="btn-cat activa" data-cat="Todas">Todas</button>
     <button class="btn-cat" data-cat="Blusas">Blusas</button>
@@ -342,23 +457,50 @@
 
   <main class="contenedor-principal">
     <div class="barra-filtros">
-      <h1 class="titulo-seccion" id="tituloCategoria">Toda la Colección</h1>
+      <div class="titulo-wrap">
+        <h1 class="titulo-seccion" id="tituloCategoria">Toda la Colección</h1>
+        <button type="button" id="btnToggleColeccion" class="btn-pill-coleccion">
+          Solo Nueva Colección
+        </button>
+      </div>
+
       <div class="controles-inputs">
         <input type="text" id="buscador" class="input-filtro" placeholder="Buscar prenda o color...">
-        <select id="filtroTalla" class="select-filtro">
+
+        <!-- Menú desplegable de categorías para celular -->
+        <select id="filtroCategoriaMovil" class="select-filtro select-cat-movil" aria-label="Filtrar por tipo de prenda">
+          <option value="Todas">Todas las prendas</option>
+          <option value="Blusas">Blusas</option>
+          <option value="Body">Body</option>
+          <option value="Conjunto">Conjunto</option>
+          <option value="Top">Top</option>
+          <option value="Vestidos">Vestidos</option>
+          <option value="Faldas">Faldas</option>
+          <option value="Shorts">Shorts</option>
+        </select>
+
+        <select id="filtroTalla" class="select-filtro" aria-label="Filtrar por talla">
           <option value="Todas">Todas las tallas</option>
           <option value="XXS">Talla XXS</option>
           <option value="XS">Talla XS</option>
           <option value="S">Talla S</option>
           <option value="M">Talla M</option>
           <option value="L">Talla L</option>
+          <option value="XL">Talla XL</option>
+          <option value="Única">Talla Única</option>
         </select>
       </div>
     </div>
 
     <section class="grid-catalogo" id="gridCatalogo">
-      <div class="estado-mensaje">Cargando prendas de Pinkeli...</div>
+      <div class="estado-mensaje">Cargando catálogo...</div>
     </section>
+
+    <div class="zona-mostrar-mas" id="zonaMostrarMas">
+      <button type="button" class="btn-mostrar-mas" id="btnMostrarMas">
+        Mostrar más (Ver todas las prendas)
+      </button>
+    </div>
   </main>
 
   <footer>
@@ -370,27 +512,61 @@
 
     let inventarioCompleto = [];
     let categoriaActual = "Todas";
+    let soloNuevaColeccion = false;
 
     const gridCatalogo = document.getElementById("gridCatalogo");
     const buscador = document.getElementById("buscador");
     const filtroTalla = document.getElementById("filtroTalla");
+    const filtroCategoriaMovil = document.getElementById("filtroCategoriaMovil");
     const tituloCategoria = document.getElementById("tituloCategoria");
     const botonesCat = document.querySelectorAll(".btn-cat");
+    const btnToggleColeccion = document.getElementById("btnToggleColeccion");
+    const zonaMostrarMas = document.getElementById("zonaMostrarMas");
+    const btnMostrarMas = document.getElementById("btnMostrarMas");
 
-    function leerParametroURL() {
-      const params = new URLSearchParams(window.location.search);
-      const catParam = params.get("categoria");
-      if (catParam) {
-        categoriaActual = catParam;
-        actualizarUIcategoria(catParam);
-      }
+    function esPrendaNueva(prenda) {
+      const val = String(prenda.nuevo || "").trim().toLowerCase();
+      return prenda.nuevo === true || val === "true" || val === "si" || val === "sí";
     }
 
-    function actualizarUIcategoria(cat) {
+    function leerParametrosURL() {
+      const params = new URLSearchParams(window.location.search);
+      const catParam = params.get("categoria");
+      const colParam = params.get("coleccion");
+
+      if (colParam && colParam.toLowerCase() === "nueva") {
+        soloNuevaColeccion = true;
+      }
+      if (catParam) {
+        categoriaActual = catParam;
+      }
+      actualizarUIEncabezado();
+    }
+
+    function actualizarURL() {
+      const params = new URLSearchParams();
+      if (soloNuevaColeccion) params.set("coleccion", "nueva");
+      if (categoriaActual !== "Todas") params.set("categoria", categoriaActual);
+      const query = params.toString();
+      window.history.replaceState({}, "", query ? `catalogo.html?${query}` : "catalogo.html");
+    }
+
+    function actualizarUIEncabezado() {
       botonesCat.forEach(btn => {
-        btn.classList.toggle("activa", btn.dataset.cat.toLowerCase() === cat.toLowerCase());
+        btn.classList.toggle("activa", btn.dataset.cat.toLowerCase() === categoriaActual.toLowerCase());
       });
-      tituloCategoria.textContent = cat === "Todas" ? "Toda la Colección" : cat;
+      filtroCategoriaMovil.value = categoriaActual;
+
+      btnToggleColeccion.classList.toggle("activa", soloNuevaColeccion);
+      btnToggleColeccion.textContent = soloNuevaColeccion ? "Viendo: Nueva Colección" : "Solo Nueva Colección";
+
+      if (soloNuevaColeccion && categoriaActual === "Todas") {
+        tituloCategoria.textContent = "Nueva Colección";
+      } else if (soloNuevaColeccion && categoriaActual !== "Todas") {
+        tituloCategoria.textContent = `Nueva Colección · ${categoriaActual}`;
+      } else {
+        tituloCategoria.textContent = categoriaActual === "Todas" ? "Toda la Colección" : categoriaActual;
+      }
     }
 
     async function cargarCatalogo() {
@@ -416,6 +592,8 @@
       const tallaSeleccionada = filtroTalla.value;
 
       const filtrados = inventarioCompleto.filter(prenda => {
+        if (soloNuevaColeccion && !esPrendaNueva(prenda)) return false;
+
         const catPrenda = String(prenda.categoria || "").trim().toLowerCase();
         const coincideCat = categoriaActual === "Todas" || catPrenda === categoriaActual.toLowerCase();
 
@@ -433,6 +611,13 @@
         return coincideCat && coincideTalla && coincideTexto;
       });
 
+      // Mostrar botón "Mostrar más" si estamos filtrando solo la nueva colección y existen otras prendas
+      if (soloNuevaColeccion && inventarioCompleto.length > filtrados.length) {
+        zonaMostrarMas.classList.add("visible");
+      } else {
+        zonaMostrarMas.classList.remove("visible");
+      }
+
       renderizarPrendas(filtrados);
     }
 
@@ -443,7 +628,7 @@
       }
 
       gridCatalogo.innerHTML = lista.map(prenda => {
-        const esNuevo = prenda.nuevo === true || String(prenda.nuevo || "").toLowerCase() === "si" || String(prenda.nuevo || "").toLowerCase() === "sí";
+        const esNuevo = esPrendaNueva(prenda);
         const tallasFormateadas = Array.isArray(prenda.tallas) ? prenda.tallas.join(" · ") : String(prenda.tallas || "");
         const imagen = prenda.portada || (Array.isArray(prenda.galeria) && prenda.galeria[0]) || "";
 
@@ -466,20 +651,39 @@
       }).join("");
     }
 
+    function cambiarCategoria(cat) {
+      categoriaActual = cat;
+      actualizarUIEncabezado();
+      actualizarURL();
+      aplicarFiltros();
+    }
+
     botonesCat.forEach(btn => {
-      btn.addEventListener("click", () => {
-        categoriaActual = btn.dataset.cat;
-        actualizarUIcategoria(categoriaActual);
-        const nuevaUrl = categoriaActual === "Todas" ? "catalogo.html" : `catalogo.html?categoria=${encodeURIComponent(categoriaActual)}`;
-        window.history.replaceState({}, "", nuevaUrl);
-        aplicarFiltros();
-      });
+      btn.addEventListener("click", () => cambiarCategoria(btn.dataset.cat));
+    });
+
+    filtroCategoriaMovil.addEventListener("change", (e) => {
+      cambiarCategoria(e.target.value);
+    });
+
+    btnToggleColeccion.addEventListener("click", () => {
+      soloNuevaColeccion = !soloNuevaColeccion;
+      actualizarUIEncabezado();
+      actualizarURL();
+      aplicarFiltros();
+    });
+
+    btnMostrarMas.addEventListener("click", () => {
+      soloNuevaColeccion = false;
+      actualizarUIEncabezado();
+      actualizarURL();
+      aplicarFiltros();
     });
 
     buscador.addEventListener("input", aplicarFiltros);
     filtroTalla.addEventListener("change", aplicarFiltros);
 
-    leerParametroURL();
+    leerParametrosURL();
     cargarCatalogo();
   </script>
 </body>

@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pinkeli | Nueva Colección</title>
   
-  <!-- Tipografías Google Fonts: Great Vibes (cursiva estilo logo) + Poppins (lectura limpia) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -107,6 +106,27 @@
       color: var(--rosa-suave);
     }
 
+    /* Desplegable de categorías en celular */
+    .categoria-movil-wrap {
+      display: none;
+      background-color: var(--vino-principal);
+      padding: 0.7rem 5%;
+      border-top: 1px solid rgba(255, 249, 245, 0.12);
+      border-bottom: 1px solid rgba(255, 249, 245, 0.12);
+    }
+
+    .select-cat-inicio {
+      width: 100%;
+      background-color: var(--vino-oscuro);
+      color: var(--crema);
+      border: 1px solid rgba(255, 249, 245, 0.3);
+      border-radius: 50px;
+      padding: 0.65rem 1.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      outline: none;
+    }
+
     /* ================= SECCIÓN HERO PRINCIPAL ================= */
     .hero {
       position: relative;
@@ -115,7 +135,6 @@
       grid-template-columns: 42% 58%;
       min-height: 540px;
       background-color: var(--vino-principal);
-      /* Carga primero desde assets local y usa Drive como respaldo */
       background-image: 
         linear-gradient(to right, rgba(61, 7, 10, 0.72), rgba(88, 14, 19, 0.55)),
         url('assets/fondo-001.jpeg'),
@@ -275,7 +294,7 @@
       }
 
       .hero-texto {
-        padding: 3rem 6%;
+        padding: 2.5rem 6%;
         align-items: center;
         text-align: center;
       }
@@ -283,7 +302,7 @@
       .hero-galeria {
         width: 100%;
         margin-left: 0;
-        height: 360px;
+        height: 320px;
       }
 
       .panel-foto {
@@ -309,36 +328,58 @@
       header {
         flex-direction: column;
         text-align: center;
+        padding: 0.9rem 4%;
+        gap: 0.5rem;
+      }
+
+      .logo {
+        font-size: 2.7rem;
       }
 
       .nav-principal {
-        gap: 1.3rem;
+        gap: 1.2rem;
         flex-wrap: wrap;
         justify-content: center;
       }
 
-      .barra-categorias {
-        display: flex;
-        overflow-x: auto;
-        white-space: nowrap;
-        scrollbar-width: none;
+      .nav-principal a {
+        font-size: 1.65rem;
       }
 
-      .barra-categorias::-webkit-scrollbar {
+      .barra-categorias {
         display: none;
       }
 
-      .barra-categorias a {
-        flex: 0 0 auto;
-        padding: 0.6rem 1.2rem;
+      .categoria-movil-wrap {
+        display: block;
       }
 
       .hero-titulo {
-        font-size: 3.6rem;
+        font-size: 3.4rem;
+      }
+
+      .hero-subtitulo {
+        font-size: 1.9rem;
+        margin-bottom: 1.6rem;
+      }
+
+      .btn-coleccion {
+        font-size: 1.85rem;
+        padding: 0.55rem 2.2rem;
       }
 
       .footer-mensaje {
-        font-size: 1.75rem;
+        font-size: 1.65rem;
+      }
+
+      .footer-botones {
+        gap: 0.9rem;
+      }
+
+      .btn-social {
+        min-width: 150px;
+        font-size: 1.7rem;
+        padding: 0.45rem 1.5rem;
       }
     }
   </style>
@@ -356,7 +397,7 @@
     </nav>
   </header>
 
-  <!-- BARRA DE CATEGORÍAS -->
+  <!-- BARRA DE CATEGORÍAS (ESCRITORIO) -->
   <nav class="barra-categorias" aria-label="Categorías de prendas">
     <a href="catalogo.html?categoria=Blusas">Blusas</a>
     <a href="catalogo.html?categoria=Body">Body</a>
@@ -367,16 +408,31 @@
     <a href="catalogo.html?categoria=Shorts">Shorts</a>
   </nav>
 
+  <!-- MENÚ DESPLEGABLE DE CATEGORÍAS (CELULAR) -->
+  <div class="categoria-movil-wrap">
+    <select class="select-cat-inicio" aria-label="Explorar por categoría" onchange="if(this.value) window.location.href=this.value;">
+      <option value="">Explorar por categoría...</option>
+      <option value="catalogo.html">Todas las prendas</option>
+      <option value="catalogo.html?coleccion=nueva">Nueva Colección</option>
+      <option value="catalogo.html?categoria=Blusas">Blusas</option>
+      <option value="catalogo.html?categoria=Body">Body</option>
+      <option value="catalogo.html?categoria=Conjunto">Conjunto</option>
+      <option value="catalogo.html?categoria=Top">Top</option>
+      <option value="catalogo.html?categoria=Vestidos">Vestidos</option>
+      <option value="catalogo.html?categoria=Faldas">Faldas</option>
+      <option value="catalogo.html?categoria=Shorts">Shorts</option>
+    </select>
+  </div>
+
   <!-- SECCIÓN PRINCIPAL (HERO) -->
   <main class="hero">
     <div class="hero-texto">
       <h1 class="hero-titulo">Nueva<br>Colección</h1>
       <p class="hero-subtitulo">Navidad a la moda</p>
-      <a href="catalogo.html" class="btn-coleccion">Ver la colección</a>
+      <a href="catalogo.html?coleccion=nueva" class="btn-coleccion">Ver la colección</a>
     </div>
 
     <div class="hero-galeria">
-      <!-- Foto 1: PK-006 Conjunto Polka Dot Café -->
       <div class="panel-foto">
         <img 
           src="assets/hero-1.jpeg" 
@@ -384,7 +440,6 @@
           alt="Conjunto Polka Dot Café">
       </div>
 
-      <!-- Foto 2: PK-007 Vestido de Tirantes Rosa -->
       <div class="panel-foto">
         <img 
           src="assets/hero-2.jpeg" 
@@ -392,7 +447,6 @@
           alt="Vestido de Tirantes Rosa">
       </div>
 
-      <!-- Foto 3: PK-015 Conjunto Blanco -->
       <div class="panel-foto">
         <img 
           src="assets/hero-3.jpeg" 
@@ -408,7 +462,6 @@
       ¿Te gusta lo que ves? Escríbenos y envíanos captura, y te diremos si hay en stock y de tu talla
     </p>
     <div class="footer-botones">
-      <!-- Reemplaza 50500000000 con el número real de WhatsApp de Pinkeli -->
       <a href="https://wa.me/50582041460?text=Hola%20Pinkeli%2C%20me%20interesa%20consultar%20por%20una%20prenda" target="_blank" rel="noopener" class="btn-social btn-whatsapp">
         WhatsApp
       </a>
