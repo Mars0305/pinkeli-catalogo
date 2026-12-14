@@ -17,6 +17,7 @@
       --crema: #fff9f5;
       --rosa-suave: #f3c6cc;
       --verde-stock: #4ade80;
+      --rojo-agotado: #f87171;
     }
 
     * {
@@ -34,7 +35,6 @@
       flex-direction: column;
     }
 
-    /* ================= HEADER ================= */
     header {
       background-color: var(--vino-oscuro);
       padding: 1rem 5%;
@@ -72,7 +72,6 @@
       color: var(--rosa-suave);
     }
 
-    /* ================= CONTENEDOR DETALLE ================= */
     .contenedor-detalle {
       width: 92%;
       max-width: 1180px;
@@ -100,7 +99,6 @@
       align-items: start;
     }
 
-    /* ================= GALERÍA / SLIDER ================= */
     .galeria-wrapper {
       display: flex;
       flex-direction: column;
@@ -149,7 +147,7 @@
       position: absolute;
       top: 14px;
       left: 14px;
-      background-color: rgba(61, 7, 10, 0.85);
+      background-color: rgba(61, 7, 10, 0.88);
       backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 249, 245, 0.2);
       padding: 0.35rem 0.85rem;
@@ -166,6 +164,13 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--verde-stock);
+    }
+
+    .punto-rojo {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--rojo-agotado);
     }
 
     .fila-miniaturas {
@@ -200,7 +205,6 @@
       object-fit: cover;
     }
 
-    /* ================= INFO DERECHA ================= */
     .columna-info {
       display: flex;
       flex-direction: column;
@@ -234,6 +238,15 @@
       gap: 0.5rem;
       font-size: 0.9rem;
       color: var(--verde-stock);
+    }
+
+    .estado-agotado {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--rojo-agotado);
+      font-weight: 500;
     }
 
     .bloque-selector {
@@ -352,7 +365,6 @@
       color: rgba(255, 249, 245, 0.82);
     }
 
-    /* ================= RELACIONADOS ================= */
     .seccion-relacionados {
       margin-top: 4.5rem;
       padding-top: 2.5rem;
@@ -505,6 +517,7 @@
     const contenidoProducto = document.getElementById("contenidoProducto");
     let prendaActual = null;
     let tallaElegida = "";
+    let estaAgotada = false;
 
     async function iniciarDetalle() {
       const params = new URLSearchParams(window.location.search);
@@ -525,10 +538,11 @@
         prendaActual = inventario.find(p => String(p.codigo).trim().toLowerCase() === idBuscado.trim().toLowerCase());
 
         if (!prendaActual) {
-          contenidoProducto.innerHTML = `<p>Esta prenda ya no está disponible o no existe.</p>`;
+          contenidoProducto.innerHTML = `<p>Esta prenda no existe en el catálogo.</p>`;
           return;
         }
 
+        estaAgotada = Number(prendaActual.stock) <= 0;
         renderizarDetalle(prendaActual);
         renderizarRelacionados(inventario, prendaActual);
       } catch (err) {
@@ -555,7 +569,7 @@
 
       const slidesHTML = listaFotos.map((url, idx) => `
         <div class="slide-foto" id="slide-${idx}">
-          <img src="${url}" alt="${prenda.nombre} - Foto ${idx + 1}">
+          <img src="${url}" alt="${prenda.nombre} - Foto ${idx + 1}" style="${estaAgotada ? 'opacity:0.7;' : ''}">
         </div>
       `).join("");
 
@@ -569,13 +583,22 @@
         <button type="button" class="opcion-chip ${idx === 0 ? 'seleccionada' : ''}" data-talla="${t}">${t}</button>
       `).join("");
 
+      const badgeFlotanteHTML = estaAgotada
+        ? `<span class="punto-rojo"></span><span>Agotada</span>`
+        : `<span class="punto-verde"></span><span>Disponible · ${tallas.join(" - ")}</span>`;
+
+      const estadoLineaHTML = estaAgotada
+        ? `<div class="estado-agotado"><span class="punto-rojo"></span><span>Prenda agotada por el momento</span></div>`
+        : `<div class="estado-disponible"><span class="punto-verde"></span><span>Disponible en tallas ${tallas.join(", ")}</span></div>`;
+
+      const textoBtnWa = estaAgotada ? "Consultar reposición por WhatsApp" : "Pedir por WhatsApp";
+
       contenidoProducto.innerHTML = `
         <div class="layout-producto">
           <div class="galeria-wrapper">
             <div class="visor-principal">
               <div class="badge-flotante">
-                <span class="punto-verde"></span>
-                <span>Disponible · ${tallas.join(" - ")}</span>
+                ${badgeFlotanteHTML}
               </div>
               <div class="carrusel-slides" id="carruselSlides">
                 ${slidesHTML}
@@ -592,13 +615,10 @@
 
             <div class="precio-detalle">C$${Number(prenda.precio).toLocaleString('es-NI')}</div>
 
-            <div class="estado-disponible">
-              <span class="punto-verde"></span>
-              <span>Disponible en tallas ${tallas.join(", ")}</span>
-            </div>
+            ${estadoLineaHTML}
 
             <div class="bloque-selector">
-              <span class="label-selector">Talla disponible</span>
+              <span class="label-selector">${estaAgotada ? 'Tallas de referencia' : 'Talla disponible'}</span>
               <div class="opciones-grid" id="selectorTallas">
                 ${chipsTallasHTML}
               </div>
@@ -613,7 +633,7 @@
 
             <div class="grupo-botones">
               <a href="#" id="btnWhatsapp" target="_blank" rel="noopener" class="btn-accion btn-wa">
-                Pedir por WhatsApp
+                ${textoBtnWa}
               </a>
               <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="btn-accion btn-ig">
                 Pedir por Instagram
@@ -676,7 +696,10 @@
       const btnWa = document.getElementById("btnWhatsapp");
       if (!btnWa || !prendaActual) return;
 
-      const mensaje = `Hola Pinkeli, me interesa esta prenda:\n• Prenda: ${prendaActual.nombre} (${prendaActual.codigo})\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}\n• Precio: C$${prendaActual.precio}\n¿Tienen disponibilidad?`;
+      const mensaje = estaAgotada
+        ? `Hola Pinkeli, vi que esta prenda aparece agotada:\n• Prenda: ${prendaActual.nombre} (${prendaActual.codigo})\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}\n¿Volverá a entrar en stock?`
+        : `Hola Pinkeli, me interesa esta prenda:\n• Prenda: ${prendaActual.nombre} (${prendaActual.codigo})\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}\n• Precio: C$${prendaActual.precio}\n¿Tienen disponibilidad?`;
+
       btnWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
     }
 

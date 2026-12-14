@@ -17,6 +17,7 @@
       --crema: #fff9f5;
       --rosa-suave: #f3c6cc;
       --verde-stock: #4ade80;
+      --rojo-agotado: #f87171;
     }
 
     * {
@@ -179,7 +180,6 @@
       transition: border-color 0.3s ease;
     }
 
-    /* Desplegable de categoría solo visible en móvil */
     .select-cat-movil {
       display: none;
     }
@@ -210,6 +210,11 @@
 
     .tarjeta-prenda:hover {
       transform: translateY(-4px);
+    }
+
+    .tarjeta-prenda.agotada .contenedor-imagen img {
+      opacity: 0.62;
+      filter: grayscale(25%);
     }
 
     .contenedor-imagen {
@@ -248,6 +253,24 @@
       border-radius: 4px;
       text-transform: uppercase;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+      z-index: 2;
+    }
+
+    .etiqueta-agotada {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(43, 5, 7, 0.92);
+      color: var(--rosa-suave);
+      border: 1px solid rgba(243, 198, 204, 0.45);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      z-index: 2;
     }
 
     .info-prenda {
@@ -284,6 +307,15 @@
       height: 7px;
       border-radius: 50%;
       background-color: var(--verde-stock);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .punto-rojo {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--rojo-agotado);
       display: inline-block;
       flex-shrink: 0;
     }
@@ -364,7 +396,6 @@
         font-size: 1.65rem;
       }
 
-      /* Ocultar barra horizontal y mostrar desplegable en celular */
       .barra-categorias {
         display: none;
       }
@@ -443,7 +474,6 @@
     </nav>
   </header>
 
-  <!-- BARRA DE CATEGORÍAS (ESCRITORIO) -->
   <nav class="barra-categorias" id="barraCategorias">
     <button class="btn-cat activa" data-cat="Todas">Todas</button>
     <button class="btn-cat" data-cat="Blusas">Blusas</button>
@@ -467,7 +497,6 @@
       <div class="controles-inputs">
         <input type="text" id="buscador" class="input-filtro" placeholder="Buscar prenda o color...">
 
-        <!-- Menú desplegable de categorías para celular -->
         <select id="filtroCategoriaMovil" class="select-filtro select-cat-movil" aria-label="Filtrar por tipo de prenda">
           <option value="Todas">Todas las prendas</option>
           <option value="Blusas">Blusas</option>
@@ -579,7 +608,11 @@
           ? datos
           : (datos.items || datos.productos || datos.data || []);
 
-        inventarioCompleto = listaCruda.filter(item => Number(item.stock) > 0);
+        // Mantener disponibles primero y agotadas al final
+        inventarioCompleto = listaCruda
+          .filter(item => item.codigo && item.nombre)
+          .sort((a, b) => (Number(b.stock) > 0 ? 1 : 0) - (Number(a.stock) > 0 ? 1 : 0));
+
         aplicarFiltros();
       } catch (error) {
         console.error(error);
@@ -611,7 +644,6 @@
         return coincideCat && coincideTalla && coincideTexto;
       });
 
-      // Mostrar botón "Mostrar más" si estamos filtrando solo la nueva colección y existen otras prendas
       if (soloNuevaColeccion && inventarioCompleto.length > filtrados.length) {
         zonaMostrarMas.classList.add("visible");
       } else {
@@ -628,22 +660,33 @@
       }
 
       gridCatalogo.innerHTML = lista.map(prenda => {
+        const agotada = Number(prenda.stock) <= 0;
         const esNuevo = esPrendaNueva(prenda);
         const tallasFormateadas = Array.isArray(prenda.tallas) ? prenda.tallas.join(" · ") : String(prenda.tallas || "");
         const imagen = prenda.portada || (Array.isArray(prenda.galeria) && prenda.galeria[0]) || "";
 
+        let badgeHTML = "";
+        if (agotada) {
+          badgeHTML = '<span class="etiqueta-agotada">Agotada</span>';
+        } else if (esNuevo) {
+          badgeHTML = '<span class="etiqueta-nuevo">Nuevo</span>';
+        }
+
+        const estadoHTML = agotada
+          ? `<span class="punto-rojo"></span><span>Agotada</span>`
+          : `<span class="punto-verde"></span><span>Disponible · ${tallasFormateadas}</span>`;
+
         return `
-          <a href="detallePrenda.html?id=${encodeURIComponent(prenda.codigo)}" class="tarjeta-prenda">
+          <a href="detallePrenda.html?id=${encodeURIComponent(prenda.codigo)}" class="tarjeta-prenda ${agotada ? 'agotada' : ''}">
             <div class="contenedor-imagen">
-              ${esNuevo ? '<span class="etiqueta-nuevo">Nuevo</span>' : ''}
+              ${badgeHTML}
               <img src="${imagen}" alt="${prenda.nombre}" loading="lazy">
             </div>
             <div class="info-prenda">
               <h2 class="nombre-prenda">${prenda.nombre}</h2>
               <p class="precio-prenda">C$${Number(prenda.precio).toLocaleString('es-NI')}</p>
               <div class="disponibilidad-prenda">
-                <span class="punto-verde"></span>
-                <span>Disponible · ${tallasFormateadas}</span>
+                ${estadoHTML}
               </div>
             </div>
           </a>
