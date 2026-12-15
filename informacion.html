@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinkeli | Información, Entregas y Pagos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS para el mapa interactivo con pines -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <style>
+    :root {
+      --vino-oscuro: #3d070a;
+      --vino-principal: #580e13;
+      --vino-suave: #75161d;
+      --crema: #fff9f5;
+      --beige-calido: #f6ebe4;
+      --beige-borde: #e6d3c8;
+      --rosa-suave: #f3c6cc;
+      --rosa-pastel: #fbe8eb;
+      --texto-oscuro: #2b0a0d;
+      --texto-muted: #694448;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--beige-calido);
+      color: var(--texto-oscuro);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background-color: var(--vino-oscuro);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 249, 245, 0.08);
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: var(--crema);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-principal {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-principal a {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: var(--crema);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-principal a:hover,
+    .nav-principal a.activo {
+      color: var(--rosa-suave);
+    }
+
+    /* ================= BANNER SUPERIOR ================= */
+    .banner-info {
+      background: linear-gradient(135deg, var(--vino-oscuro), var(--vino-principal));
+      color: var(--crema);
+      text-align: center;
+      padding: 3.2rem 5%;
+    }
+
+    .banner-info h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.8rem;
+      font-weight: 400;
+      color: var(--crema);
+      margin-bottom: 0.4rem;
+    }
+
+    .banner-info p {
+      max-width: 650px;
+      margin: 0 auto;
+      font-size: 0.95rem;
+      color: var(--rosa-suave);
+      line-height: 1.6;
+    }
+
+    /* ================= CONTENIDO PRINCIPAL ================= */
+    .contenedor {
+      width: 92%;
+      max-width: 1120px;
+      margin: 3rem auto 4.5rem;
+      flex: 1;
+    }
+
+    .bloque-seccion {
+      margin-bottom: 3.6rem;
+    }
+
+    .titulo-bloque {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.85rem;
+      color: var(--vino-oscuro);
+      margin-bottom: 0.45rem;
+    }
+
+    .subtitulo-bloque {
+      font-size: 0.92rem;
+      color: var(--texto-muted);
+      margin-bottom: 1.6rem;
+    }
+
+    /* ================= TARJETAS DE ENTREGA Y PRECIOS ================= */
+    .grid-entregas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card-entrega {
+      background-color: var(--crema);
+      border: 1px solid var(--beige-borde);
+      border-radius: 16px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 22px rgba(61, 7, 10, 0.05);
+    }
+
+    .zona-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      background-color: var(--rosa-suave);
+      color: var(--vino-oscuro);
+      padding: 0.25rem 0.75rem;
+      border-radius: 50px;
+      margin-bottom: 0.9rem;
+      align-self: flex-start;
+    }
+
+    .card-entrega h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--vino-oscuro);
+      margin-bottom: 0.8rem;
+    }
+
+    .lista-tarifas {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .lista-tarifas li {
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--texto-oscuro);
+      padding-bottom: 0.65rem;
+      border-bottom: 1px dashed var(--beige-borde);
+    }
+
+    .lista-tarifas li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .precio-tag {
+      display: inline-block;
+      font-weight: 600;
+      color: var(--vino-suave);
+      background-color: var(--rosa-pastel);
+      padding: 0.12rem 0.55rem;
+      border-radius: 6px;
+      margin-left: 4px;
+    }
+
+    .nota-card {
+      font-size: 0.82rem;
+      color: var(--texto-muted);
+      background-color: var(--beige-calido);
+      padding: 0.75rem 0.95rem;
+      border-radius: 10px;
+      line-height: 1.5;
+    }
+
+    /* ================= MAPA INTERACTIVO DE PUNTOS CÉNTRICOS ================= */
+    .caja-mapa {
+      background-color: var(--crema);
+      border: 1px solid var(--beige-borde);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: 0 10px 26px rgba(61, 7, 10, 0.06);
+    }
+
+    .controles-mapa {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .tabs-ciudad {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-ciudad {
+      background-color: var(--beige-calido);
+      color: var(--vino-oscuro);
+      border: 1px solid var(--beige-borde);
+      border-radius: 50px;
+      padding: 0.5rem 1.2rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ciudad:hover {
+      border-color: var(--vino-suave);
+    }
+
+    .btn-ciudad.activa {
+      background-color: var(--vino-oscuro);
+      color: var(--crema);
+      border-color: var(--vino-oscuro);
+    }
+
+    .chips-puntos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .chip-punto {
+      background-color: var(--rosa-pastel);
+      color: var(--vino-oscuro);
+      border: 1px solid var(--rosa-suave);
+      border-radius: 50px;
+      padding: 0.38rem 0.95rem;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .chip-punto:hover,
+    .chip-punto.activo {
+      background-color: var(--vino-principal);
+      color: var(--crema);
+      border-color: var(--vino-principal);
+    }
+
+    #mapaPuntos {
+      width: 100%;
+      height: 410px;
+      border-radius: 14px;
+      border: 1px solid var(--beige-borde);
+      z-index: 1;
+    }
+
+    .pin-pinkeli {
+      background-color: var(--vino-principal);
+      border: 3px solid #ffffff;
+      border-radius: 50% 50% 50% 0;
+      width: 30px;
+      height: 30px;
+      transform: rotate(-45deg);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pin-pinkeli::after {
+      content: "";
+      width: 9px;
+      height: 9px;
+      background-color: var(--rosa-suave);
+      border-radius: 50%;
+    }
+
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .popup-titulo {
+      font-weight: 600;
+      color: var(--vino-oscuro);
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .popup-detalle {
+      font-size: 0.8rem;
+      color: var(--texto-muted);
+    }
+
+    /* ================= SECCIÓN MEDIOS DE PAGO ================= */
+    .grid-pagos {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+    }
+
+    .card-pago {
+      background-color: var(--crema);
+      border: 1px solid var(--beige-borde);
+      border-radius: 16px;
+      padding: 1.9rem;
+      box-shadow: 0 8px 22px rgba(61, 7, 10, 0.05);
+    }
+
+    .card-pago h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--vino-oscuro);
+      margin-bottom: 0.7rem;
+    }
+
+    .card-pago p {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      color: var(--texto-muted);
+      margin-bottom: 1.15rem;
+    }
+
+    .bancos-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .banco-card {
+      background-color: #ffffff;
+      border: 1px solid var(--beige-borde);
+      border-radius: 12px;
+      padding: 0.95rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 12px rgba(61, 7, 10, 0.04);
+    }
+
+    .banco-card img {
+      height: 44px;
+      width: auto;
+      max-width: 155px;
+      object-fit: contain;
+    }
+
+    .banco-card span {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--texto-muted);
+    }
+
+    .aviso-delivery-managua {
+      margin-top: 1.5rem;
+      background-color: var(--vino-principal);
+      color: var(--crema);
+      border-radius: 14px;
+      padding: 1.4rem 1.7rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      box-shadow: 0 8px 20px rgba(61, 7, 10, 0.18);
+    }
+
+    .aviso-delivery-managua strong {
+      color: var(--rosa-suave);
+    }
+
+    .aviso-delivery-managua p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+
+    /* ================= CTA CONSULTA ================= */
+    .caja-consulta {
+      background-color: var(--rosa-suave);
+      border-radius: 16px;
+      padding: 2.2rem;
+      text-align: center;
+      color: var(--vino-oscuro);
+    }
+
+    .caja-consulta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .caja-consulta p {
+      font-size: 0.92rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .btn-chat {
+      display: inline-block;
+      background-color: var(--vino-oscuro);
+      color: var(--crema);
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-chat:hover {
+      background-color: var(--vino-suave);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background-color: var(--vino-oscuro);
+      padding: 1.5rem 5%;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 249, 245, 0.78);
+    }
+
+    /* ================= BOTONES FLOTANTES ================= */
+    .flotantes-redes {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .btn-flotante {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-flotante:hover {
+      transform: scale(1.08) translateY(-2px);
+    }
+
+    .flotante-wa { background-color: #25d366; }
+    .flotante-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+    @media (max-width: 900px) {
+      .grid-entregas,
+      .grid-pagos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        flex-direction: column;
+        padding: 0.9rem 4%;
+        gap: 0.5rem;
+      }
+
+      .logo {
+        font-size: 2.7rem;
+      }
+
+      .nav-principal {
+        gap: 1.15rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-principal a {
+        font-size: 1.6rem;
+      }
+
+      .banner-info h1 {
+        font-size: 3rem;
+      }
+
+      #mapaPuntos {
+        height: 330px;
+      }
+
+      .bancos-logos-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flotantes-redes {
+        right: 14px;
+        bottom: 16px;
+      }
+
+      .btn-flotante {
+        width: 48px;
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Pinkeli</a>
+    <nav class="nav-principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="quienes-somos.html">Quiénes somos</a>
+      <a href="informacion.html" class="activo">Información</a>
+    </nav>
+  </header>
+
+  <section class="banner-info">
+    <h1>Información de Compra</h1>
+    <p>Puntos de entrega, tarifas de envío y métodos de pago disponibles en Nicaragua.</p>
+  </section>
+
+  <main class="contenedor">
+    <!-- PUNTOS DE ENTREGA Y PRECIOS -->
+    <section class="bloque-seccion" id="entregas">
+      <h2 class="titulo-bloque">Puntos de Entrega y Tarifas de Envío</h2>
+      <p class="subtitulo-bloque">Coordinamos tu entrega según tu ubicación para que recibas tus prendas de forma rápida y segura.</p>
+
+      <div class="grid-entregas">
+        <!-- MASAYA -->
+        <div class="card-entrega">
+          <div>
+            <span class="zona-badge">Masaya</span>
+            <h3>Entregas Locales</h3>
+            <ul class="lista-tarifas">
+              <li>
+                <strong>Puntos céntricos de Masaya:</strong>
+                <span class="precio-tag">Gratis</span>
+                <br><small style="color: var(--texto-muted);">La Estación, Plaza Paseo, Parque Central, Parque San Miguel y Parque San Jerónimo.</small>
+              </li>
+              <li>
+                <strong>Servicio a domicilio en Masaya:</strong>
+                <span class="precio-tag">C$50</span>
+                <br><small style="color: var(--texto-muted);">Entrega directa hasta la puerta de tu casa.</small>
+              </li>
+            </ul>
+          </div>
+          <div class="nota-card">
+            Punto exacto y hora se confirman previamente por WhatsApp o Instagram.
+          </div>
+        </div>
+
+        <!-- MANAGUA -->
+        <div class="card-entrega">
+          <div>
+            <span class="zona-badge">Managua</span>
+            <h3>Presencial o Delivery</h3>
+            <ul class="lista-tarifas">
+              <li>
+                <strong>Puntos de entrega o delivery:</strong>
+                <span class="precio-tag">Desde C$70</span>
+                <br><small style="color: var(--texto-muted);">Metrocentro, Plaza Inter, Galerías Santo Domingo, Multicentro Las Américas y Centro Comercial Managua, o delivery según distancia.</small>
+              </li>
+            </ul>
+          </div>
+          <div class="nota-card">
+            Indícanos tu punto o dirección al ordenar para confirmarte el costo exacto antes de despachar.
+          </div>
+        </div>
+
+        <!-- DEPARTAMENTOS -->
+        <div class="card-entrega">
+          <div>
+            <span class="zona-badge">Departamentos</span>
+            <h3>Envíos Nacionales</h3>
+            <ul class="lista-tarifas">
+              <li>
+                <strong>Envíos vía Cargo Trans:</strong>
+                <span class="precio-tag">Cotizar por chat</span>
+                <br><small style="color: var(--texto-muted);">Tarifa variable según el departamento de destino.</small>
+              </li>
+            </ul>
+          </div>
+          <div class="nota-card">
+            Escríbenos con tu ciudad o sucursal Cargo Trans más cercana para cotizar el envío al instante.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA INTERACTIVO DE PUNTOS CÉNTRICOS -->
+    <section class="bloque-seccion" id="mapa-puntos">
+      <h2 class="titulo-bloque">Mapa de Puntos Céntricos</h2>
+      <p class="subtitulo-bloque">Selecciona una ciudad o toca cualquiera de nuestros puntos frecuentes para ubicarlo en el mapa.</p>
+
+      <div class="caja-mapa">
+        <div class="controles-mapa">
+          <div class="tabs-ciudad">
+            <button type="button" class="btn-ciudad activa" data-ciudad="todos">Todos los puntos</button>
+            <button type="button" class="btn-ciudad" data-ciudad="masaya">Masaya (Gratis)</button>
+            <button type="button" class="btn-ciudad" data-ciudad="managua">Managua (Desde C$70)</button>
+          </div>
+        </div>
+
+        <div class="chips-puntos" id="chipsPuntos"></div>
+
+        <div id="mapaPuntos" aria-label="Mapa con puntos de entrega en Masaya y Managua"></div>
+      </div>
+    </section>
+
+    <!-- MEDIOS DE PAGO -->
+    <section class="bloque-seccion" id="pagos">
+      <h2 class="titulo-bloque">Medios de Pago</h2>
+      <p class="subtitulo-bloque">Elige la opción más cómoda para cancelar tu pedido.</p>
+
+      <div class="grid-pagos">
+        <div class="card-pago">
+          <h3>Transferencia Bancaria</h3>
+          <p>
+            Aceptamos transferencias electrónicas desde tu banca móvil a nuestras cuentas habilitadas:
+          </p>
+          <div class="bancos-logos-grid">
+            <div class="banco-card">
+              <img src="assets/lafiseLogo.png" alt="Banco LAFISE Bancentro">
+              <span>Banco LAFISE</span>
+            </div>
+            <div class="banco-card">
+              <img src="assets/banproLogo.png" alt="Banpro Grupo Promerica">
+              <span>Banpro</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-pago">
+          <h3>Pago en Efectivo</h3>
+          <p>
+            Disponible para entregas en puntos céntricos de Masaya, entregas a domicilio en Masaya y servicio de delivery en Managua.
+          </p>
+        </div>
+      </div>
+
+      <div class="aviso-delivery-managua">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <p>
+          <strong>Entregas por delivery en Managua:</strong> Al recibir tu pedido por delivery en Managua, el monto total correspondiente al <strong>valor de la prenda más el costo del envío</strong> se paga directamente al personal de delivery.
+        </p>
+      </div>
+    </section>
+
+    <!-- CAJA DE COTIZACIÓN DIRECTA -->
+    <section class="caja-consulta">
+      <h3>¿Tienes dudas sobre tu zona de envío?</h3>
+      <p>Escríbenos directamente con tu ubicación o la prenda que te interesa y te cotizamos al momento.</p>
+      <a href="https://wa.me/50582041460?text=Hola%20Pinkeli%2C%20quisiera%20cotizar%20un%20env%C3%ADo%20para%20mi%20zona" target="_blank" rel="noopener" class="btn-chat">
+        Cotizar envío por WhatsApp
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    Pinkeli Store &bull; Masaya, Nicaragua
+  </footer>
+
+  <!-- BOTONES FLOTANTES -->
+  <div class="flotantes-redes">
+    <a href="https://wa.me/50582041460?text=Hola%20Pinkeli%2C%20me%20interesa%20consultar%20por%20una%20prenda" target="_blank" rel="noopener" class="btn-flotante flotante-wa" aria-label="Escribir por WhatsApp" title="WhatsApp">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/pinkeli_store/" target="_blank" rel="noopener" class="btn-flotante flotante-ig" aria-label="Visitar Instagram" title="Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+  </div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script>
+    const puntosEntrega = [
+      // MASAYA
+      { id: "estacion", ciudad: "masaya", nombre: "La Estación (Masaya)", tarifa: "Entrega céntrica Gratis", lat: 11.9765, lng: -86.0987 },
+      { id: "plaza-paseo", ciudad: "masaya", nombre: "Plaza Paseo Masaya", tarifa: "Entrega céntrica Gratis", lat: 11.9718, lng: -86.1036 },
+      { id: "parque-central", ciudad: "masaya", nombre: "Parque Central de Masaya", tarifa: "Entrega céntrica Gratis", lat: 11.9742, lng: -86.0942 },
+      { id: "san-miguel", ciudad: "masaya", nombre: "Parque San Miguel", tarifa: "Entrega céntrica Gratis", lat: 11.9704, lng: -86.0928 },
+      { id: "san-jeronimo", ciudad: "masaya", nombre: "Parque San Jerónimo", tarifa: "Entrega céntrica Gratis", lat: 11.9786, lng: -86.0915 },
+      // MANAGUA
+      { id: "metrocentro", ciudad: "managua", nombre: "Metrocentro Managua", tarifa: "Managua · Desde C$70", lat: 12.1282, lng: -86.2652 },
+      { id: "plaza-inter", ciudad: "managua", nombre: "Plaza Inter", tarifa: "Managua · Desde C$70", lat: 12.1422, lng: -86.2718 },
+      { id: "galerias", ciudad: "managua", nombre: "Galerías Santo Domingo", tarifa: "Managua · Desde C$70", lat: 12.1032, lng: -86.2484 },
+      { id: "multicentro", ciudad: "managua", nombre: "Multicentro Las Américas", tarifa: "Managua · Desde C$70", lat: 12.1387, lng: -86.2248 },
+      { id: "ccm", ciudad: "managua", nombre: "Centro Comercial Managua", tarifa: "Managua · Desde C$70", lat: 12.1219, lng: -86.2496 }
+    ];
+
+    const mapa = L.map("mapaPuntos", { scrollWheelZoom: false }).setView([12.055, -86.18], 11);
+
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      maxZoom: 19
+    }).addTo(mapa);
+
+    const iconoPinkeli = L.divIcon({
+      className: "",
+      html: '<div class="pin-pinkeli"></div>',
+      iconSize: [30, 30],
+      iconAnchor: [15, 30],
+      popupAnchor: [0, -28]
+    });
+
+    const marcadores = {};
+    const capaMarcadores = L.layerGroup().addTo(mapa);
+    const chipsContainer = document.getElementById("chipsPuntos");
+    const btnsCiudad = document.querySelectorAll(".btn-ciudad");
+
+    function renderizarMapa(filtroCiudad) {
+      capaMarcadores.clearLayers();
+      const visibles = filtroCiudad === "todos"
+        ? puntosEntrega
+        : puntosEntrega.filter(p => p.ciudad === filtroCiudad);
+
+      chipsContainer.innerHTML = visibles.map(p => `
+        <button type="button" class="chip-punto" data-id="${p.id}">
+          <span>&#128205;</span> ${p.nombre}
+        </button>
+      `).join("");
+
+      const bounds = [];
+
+      visibles.forEach(p => {
+        const marker = L.marker([p.lat, p.lng], { icon: iconoPinkeli })
+          .bindPopup(`<div class="popup-titulo">${p.nombre}</div><div class="popup-detalle">${p.tarifa}</div>`)
+          .addTo(capaMarcadores);
+
+        marcadores[p.id] = marker;
+        bounds.push([p.lat, p.lng]);
+      });
+
+      if (bounds.length > 0) {
+        mapa.fitBounds(bounds, { padding: [45, 45], maxZoom: 15 });
+      }
+
+      document.querySelectorAll(".chip-punto").forEach(chip => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".chip-punto").forEach(c => c.classList.remove("activo"));
+          chip.classList.add("activo");
+          const punto = puntosEntrega.find(item => item.id === chip.dataset.id);
+          if (punto && marcadores[punto.id]) {
+            mapa.flyTo([punto.lat, punto.lng], 16, { duration: 0.8 });
+            marcadores[punto.id].openPopup();
+          }
+        });
+      });
+    }
+
+    btnsCiudad.forEach(btn => {
+      btn.addEventListener("click", () => {
+        btnsCiudad.forEach(b => b.classList.remove("activa"));
+        btn.classList.add("activa");
+        renderizarMapa(btn.dataset.ciudad);
+      });
+    });
+
+    renderizarMapa("todos");
+  </script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pinkeli | Quiénes Somos</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --vino-oscuro: #3d070a;
+      --vino-principal: #580e13;
+      --vino-suave: #75161d;
+      --crema: #fff9f5;
+      --beige-calido: #f6ebe4;
+      --beige-borde: #e6d3c8;
+      --rosa-suave: #f3c6cc;
+      --rosa-pastel: #fbe8eb;
+      --texto-oscuro: #2b0a0d;
+      --texto-muted: #694448;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--crema);
+      color: var(--texto-oscuro);
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      background-color: var(--vino-oscuro);
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border-bottom: 1px solid rgba(255, 249, 245, 0.08);
+    }
+
+    .logo {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.2rem;
+      color: var(--crema);
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .nav-principal {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-principal a {
+      font-family: 'Great Vibes', cursive;
+      font-size: 1.9rem;
+      color: var(--crema);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .nav-principal a:hover,
+    .nav-principal a.activo {
+      color: var(--rosa-suave);
+    }
+
+    /* ================= BANNER EDITORIAL ================= */
+    .banner-nosotros {
+      background: linear-gradient(135deg, var(--vino-oscuro), var(--vino-principal));
+      color: var(--crema);
+      text-align: center;
+      padding: 3.4rem 6%;
+    }
+
+    .banner-nosotros .eyebrow-hero {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--vino-oscuro);
+      background-color: var(--rosa-suave);
+      padding: 0.3rem 1rem;
+      border-radius: 50px;
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+    }
+
+    .banner-nosotros h1 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 4rem;
+      font-weight: 400;
+      color: var(--crema);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .banner-nosotros p {
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: rgba(255, 249, 245, 0.88);
+    }
+
+    /* ================= CONTENEDORES DE SECCIÓN ================= */
+    .seccion-beige {
+      background-color: var(--beige-calido);
+      padding: 4.2rem 6%;
+      border-bottom: 1px solid var(--beige-borde);
+    }
+
+    .seccion-crema {
+      background-color: var(--crema);
+      padding: 4.4rem 6%;
+    }
+
+    .contenedor {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .encabezado-centro {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.8rem;
+    }
+
+    .tag-suave {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--vino-suave);
+      background-color: var(--rosa-pastel);
+      border: 1px solid var(--rosa-suave);
+      padding: 0.3rem 0.95rem;
+      border-radius: 50px;
+      margin-bottom: 0.75rem;
+    }
+
+    .titulo-serif {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.25rem;
+      font-weight: 600;
+      color: var(--vino-oscuro);
+      line-height: 1.22;
+      margin-bottom: 0.75rem;
+    }
+
+    .subtitulo-texto {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: var(--texto-muted);
+    }
+
+    /* ================= RESUMEN DE LA PÁGINA, SERVICIOS Y ALCANCE ================= */
+    .grid-servicios {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card-servicio {
+      background-color: var(--crema);
+      border: 1px solid var(--beige-borde);
+      border-radius: 16px;
+      padding: 1.9rem 1.65rem;
+      box-shadow: 0 8px 22px rgba(61, 7, 10, 0.05);
+      transition: transform 0.25s ease;
+    }
+
+    .card-servicio:hover {
+      transform: translateY(-4px);
+    }
+
+    .icono-box {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background-color: var(--rosa-pastel);
+      color: var(--vino-suave);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1rem;
+    }
+
+    .card-servicio h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      color: var(--vino-oscuro);
+      margin-bottom: 0.55rem;
+    }
+
+    .card-servicio p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--texto-muted);
+    }
+
+    .card-servicio a {
+      display: inline-block;
+      margin-top: 0.9rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--vino-suave);
+      text-decoration: none;
+    }
+
+    .card-servicio a:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= ¿QUIÉNES SOMOS? Y ENFOQUE ================= */
+    .bloque-historia {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.6rem;
+      align-items: center;
+      margin-bottom: 3.4rem;
+    }
+
+    .historia-texto h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.3rem;
+      color: var(--vino-oscuro);
+      margin-bottom: 0.9rem;
+    }
+
+    .historia-texto p {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: var(--texto-muted);
+      margin-bottom: 1rem;
+    }
+
+    .card-enfoque {
+      background: linear-gradient(145deg, var(--vino-principal), var(--vino-oscuro));
+      color: var(--crema);
+      border-radius: 18px;
+      padding: 2.1rem;
+      box-shadow: 0 12px 28px rgba(61, 7, 10, 0.2);
+    }
+
+    .card-enfoque .script-label {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.3rem;
+      color: var(--rosa-suave);
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-enfoque h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.32rem;
+      margin-bottom: 0.75rem;
+      color: var(--crema);
+    }
+
+    .card-enfoque p {
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: rgba(255, 249, 245, 0.88);
+    }
+
+    /* ================= MISIÓN, VISIÓN, OBJETIVO Y VALORES ================= */
+    .grid-identidad {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+
+    .card-identidad {
+      background-color: var(--beige-calido);
+      border-left: 4px solid var(--vino-suave);
+      border-radius: 14px;
+      padding: 1.75rem 1.85rem;
+    }
+
+    .card-identidad.rosa {
+      background-color: var(--rosa-pastel);
+      border-left-color: var(--vino-oscuro);
+    }
+
+    .card-identidad h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.32rem;
+      color: var(--vino-oscuro);
+      margin-bottom: 0.6rem;
+    }
+
+    .card-identidad p,
+    .card-identidad ul {
+      font-size: 0.91rem;
+      line-height: 1.68;
+      color: var(--texto-muted);
+    }
+
+    .card-identidad ul {
+      padding-left: 1.2rem;
+      margin-top: 0.35rem;
+    }
+
+    .card-identidad li {
+      margin-bottom: 0.35rem;
+    }
+
+    .banner-cta {
+      margin-top: 3.4rem;
+      background-color: var(--rosa-suave);
+      border-radius: 18px;
+      padding: 2.3rem 1.8rem;
+      text-align: center;
+      color: var(--vino-oscuro);
+    }
+
+    .banner-cta h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .banner-cta p {
+      font-size: 0.94rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .botones-cta-grupo {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-vino {
+      display: inline-block;
+      background-color: var(--vino-oscuro);
+      color: var(--crema);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-vino:hover {
+      background-color: var(--vino-suave);
+      transform: translateY(-2px);
+    }
+
+    .btn-borde-vino {
+      display: inline-block;
+      background-color: var(--crema);
+      color: var(--vino-oscuro);
+      border: 1.5px solid var(--vino-oscuro);
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.25s ease, background-color 0.25s ease;
+    }
+
+    .btn-borde-vino:hover {
+      background-color: var(--vino-oscuro);
+      color: var(--crema);
+      transform: translateY(-2px);
+    }
+
+    footer {
+      background-color: var(--vino-oscuro);
+      padding: 1.5rem 5%;
+      text-align: center;
+      font-size: 0.85rem;
+      color: rgba(255, 249, 245, 0.78);
+    }
+
+    /* ================= BOTONES FLOTANTES ================= */
+    .flotantes-redes {
+      position: fixed;
+      right: 20px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      z-index: 999;
+    }
+
+    .btn-flotante {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease;
+    }
+
+    .btn-flotante:hover {
+      transform: scale(1.08) translateY(-2px);
+    }
+
+    .flotante-wa { background-color: #25d366; }
+    .flotante-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+
+    @media (max-width: 900px) {
+      .grid-servicios,
+      .bloque-historia {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      header {
+        flex-direction: column;
+        padding: 0.9rem 4%;
+        gap: 0.5rem;
+      }
+
+      .logo {
+        font-size: 2.7rem;
+      }
+
+      .nav-principal {
+        gap: 1.15rem;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-principal a {
+        font-size: 1.6rem;
+      }
+
+      .banner-nosotros h1 {
+        font-size: 3.1rem;
+      }
+
+      .titulo-serif,
+      .historia-texto h2 {
+        font-size: 1.8rem;
+      }
+
+      .grid-identidad {
+        grid-template-columns: 1fr;
+      }
+
+      .flotantes-redes {
+        right: 14px;
+        bottom: 16px;
+      }
+
+      .btn-flotante {
+        width: 48px;
+        height: 48px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Pinkeli</a>
+    <nav class="nav-principal">
+      <a href="index.html">Inicio</a>
+      <a href="catalogo.html">Catálogo</a>
+      <a href="quienes-somos.html" class="activo">Quiénes somos</a>
+      <a href="informacion.html">Información</a>
+    </nav>
+  </header>
+
+  <!-- BANNER PRINCIPAL -->
+  <section class="banner-nosotros">
+    <span class="eyebrow-hero">Masaya, Nicaragua</span>
+    <h1>Conoce Pinkeli</h1>
+    <p>Moda femenina seleccionada con estilo, cercanía y entregas confiables en toda Nicaragua.</p>
+  </section>
+
+  <!-- PARTE 1: RESUMEN DE LA PÁGINA, SERVICIOS Y ALCANCE -->
+  <section class="seccion-beige">
+    <div class="contenedor">
+      <div class="encabezado-centro">
+        <span class="tag-suave">Nuestra Tienda Online</span>
+        <h2 class="titulo-serif">Lo que ofrecemos y nuestro alcance</h2>
+        <p class="subtitulo-texto">
+          Pinkeli es tu espacio digital para explorar nuestras colecciones de ropa femenina en tiempo real, verificar tallas disponibles y coordinar tu compra de forma directa y segura.
+        </p>
+      </div>
+
+      <div class="grid-servicios">
+        <div class="card-servicio">
+          <div class="icono-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+          </div>
+          <h3>Prendas y Colecciones</h3>
+          <p>
+            Contamos con blusas, bodys, conjuntos, tops, vestidos, faldas y shorts en tendencia, con galería de fotos reales y estado de disponibilidad actualizado.
+          </p>
+          <a href="catalogo.html">Explorar catálogo &rarr;</a>
+        </div>
+
+        <div class="card-servicio">
+          <div class="icono-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3>Alcance y Disponibilidad</h3>
+          <p>
+            Atendemos pedidos con entrega inmediata en puntos céntricos y a domicilio en Masaya, entregas presenciales o delivery en Managua, y envíos a departamentos vía Cargo Trans.
+          </p>
+          <a href="informacion.html">Ver zonas y tarifas &rarr;</a>
+        </div>
+
+        <div class="card-servicio">
+          <div class="icono-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>Compra Ágil y Directa</h3>
+          <p>
+            Selecciona tu prenda y talla favorita desde la web y confirma tu pedido en segundos por WhatsApp o Instagram con pagos por transferencia LAFISE, Banpro o efectivo.
+          </p>
+          <a href="informacion.html#pagos">Ver medios de pago &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTE 2: ¿QUIÉNES SOMOS?, ENFOQUE, MISIÓN, VISIÓN, OBJETIVO Y VALORES -->
+  <section class="seccion-crema">
+    <div class="contenedor">
+      <div class="bloque-historia">
+        <div class="historia-texto">
+          <span class="tag-suave">Nuestra Identidad</span>
+          <h2>¿Quiénes somos?</h2>
+          <p>
+            <strong>Pinkeli Store</strong> es un emprendimiento nicaragüense de moda femenina con sede en Masaya, creado para ofrecer prendas modernas, femeninas y versátiles que realcen el estilo propio de cada mujer.
+          </p>
+          <p>
+            Nos caracteriza una atención cercana y honesta: mostramos cada prenda con transparencia en tallas y colores, acompañando a nuestras clientas desde que eligen su outfit en el catálogo hasta que lo reciben en sus manos.
+          </p>
+        </div>
+
+        <div class="card-enfoque">
+          <span class="script-label">Nuestro Enfoque</span>
+          <h3>Estilo actual, comodidad y confianza</h3>
+          <p>
+            Seleccionamos cuidadosamente cada colección priorizando cortes favorecedores, calidad en telas y precios accesibles, brindando una experiencia de compra sencilla tanto para quienes compran localmente en Masaya como para quienes piden desde Managua o cualquier departamento.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-identidad">
+        <div class="card-identidad">
+          <h3>Misión</h3>
+          <p>
+            Brindar a nuestras clientas prendas femeninas en tendencia, accesibles y de buena calidad, ofreciendo una atención personalizada y entregas puntuales que conviertan cada compra en una experiencia confiable y agradable.
+          </p>
+        </div>
+
+        <div class="card-identidad rosa">
+          <h3>Visión</h3>
+          <p>
+            Consolidarnos como una tienda referente de moda femenina en Masaya y toda Nicaragua, destacándonos por el buen gusto de nuestras colecciones, la cercanía con nuestras clientas y la facilidad de nuestro catálogo digital.
+          </p>
+        </div>
+
+        <div class="card-identidad rosa">
+          <h3>Objetivo</h3>
+          <p>
+            Conectar a cada clienta con su prenda ideal mediante un catálogo en línea claro y actualizado en tiempo real, facilitando opciones flexibles de pago y entrega en todo el país.
+          </p>
+        </div>
+
+        <div class="card-identidad">
+          <h3>Valores</h3>
+          <ul>
+            <li><strong>Cercanía:</strong> Atención amable, cálida y personalizada en cada consulta.</li>
+            <li><strong>Transparencia:</strong> Disponibilidad real, precios claros y fotografías fieles.</li>
+            <li><strong>Compromiso:</strong> Responsabilidad y puntualidad en cada entrega o envío.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="banner-cta">
+        <h3>¿Lista para ver nuestras prendas disponibles?</h3>
+        <p>Explora la colección completa o revisa los detalles de envíos y formas de pago.</p>
+        <div class="botones-cta-grupo">
+          <a href="catalogo.html" class="btn-vino">Ver Catálogo</a>
+          <a href="informacion.html" class="btn-borde-vino">Envíos y Pagos</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Pinkeli Store &bull; Masaya, Nicaragua
+  </footer>
+
+  <!-- BOTONES FLOTANTES -->
+  <div class="flotantes-redes">
+    <a href="https://wa.me/50582041460?text=Hola%20Pinkeli%2C%20me%20interesa%20consultar%20por%20una%20prenda" target="_blank" rel="noopener" class="btn-flotante flotante-wa" aria-label="Escribir por WhatsApp" title="WhatsApp">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/pinkeli_store/" target="_blank" rel="noopener" class="btn-flotante flotante-ig" aria-label="Visitar Instagram" title="Instagram">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+  </div>
+
+</body>
+</html>
