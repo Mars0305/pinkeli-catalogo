@@ -1,93 +1,47 @@
-<!-- =========================================================================
-  GUÍA DE EDICIÓN RÁPIDA (Estos comentarios NO se ven en GitHub)
-  - Cambia los enlaces de badges (shields.io) si agregas más redes o tecnologías.
-  - En "Sobre la tienda", agrega horarios de atención, métodos de entrega en Masaya/Managua
-    o políticas de cambio cuando tu novia defina esos detalles.
-  - En "Estructura del proyecto", actualiza los archivos cuando agregues detalle.html o admin.html.
-========================================================================= -->
+# Pinkeli Store — Catálogo Web
 
-<div align="center">
+Catálogo web en línea para **Pinkeli Store** (Masaya, Nicaragua), conectado en tiempo real a un inventario gestionado en **Google Sheets** y **Google Drive** mediante **Google Apps Script**.
 
-# 🎀 Pinkeli — Catálogo Digital 🎀
+## 🌐 Sitio en vivo
+- **URL:** [https://mars0305.github.io/pinkeli-catalogo/](https://mars0305.github.io/pinkeli-catalogo/)
 
-**Moda y estilo desde Masaya, Nicaragua**
-
-[![Instagram](https://img.shields.io/badge/Instagram-%40pinkeli__store-580e13?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/pinkeli_store/)
-[![WhatsApp](https://img.shields.io/badge/Pedidos-WhatsApp-3d070a?style=for-the-badge&logo=whatsapp&logoColor=white)](https://wa.me/50582041460)
-[![Catálogo en Vivo](https://img.shields.io/badge/Catálogo-En%20Vivo-8b1820?style=for-the-badge&logo=githubpages&logoColor=white)](https://mars0305.github.io/pinkeli-catalogo/)
-
-</div>
-
----
-
-## ✨ Sobre Pinkeli
-
-Catálogo web oficial de **Pinkeli** (`@pinkeli_store`), diseñado con una estética limpia en tonos **rojo vino** y **crema** para explorar prendas disponibles en tiempo real y consultar disponibilidad directamente por WhatsApp sin intermediarios.
-
-<!-- IDEA A FUTURO: Puedes agregar aquí una sección con:
-### 📍 Entregas y Envíos
-- Entregas personales en Masaya.
-- Envíos a departamentos vía [nombre de agencia de envío].
-- Métodos de pago: Efectivo / Transferencia bancaria (LAFISE, Banpro, BAC).
--->
-
----
-
-## 🎨 Identidad Visual
-
-| Elemento | Valor / Referencia | Uso en el catálogo |
-| :--- | :--- | :--- |
-| **Vino Principal** | `#580e13` | Fondo principal y acentos de marca |
-| **Vino Profundo** | `#3d070a` | Degradados, tarjetas y contraste |
-| **Vino Tarjeta** | `#2a0507` | Contenedor de prendas y selectores |
-| **Crema Suave** | `#fff9f5` | Tipografía principal y bordes sutiles |
-| **Tipografía** | Caligráfica + Serif editorial | Encabezado de marca y títulos de prendas |
-
-<!-- IDEA A FUTURO: Si cambian la paleta por temporada (ej. colección navideña o verano),
-actualiza aquí los códigos hexadecimales para mantener documentada la guía de estilo. -->
-
----
-
-## ⚙️ Arquitectura del Sistema
-
-El catálogo funciona con una arquitectura sin costo de servidor (**$0/mes**), conectando herramientas de Google directamente con GitHub Pages:
-
-1. **Google Sheets (`Inventario`)**: Base de datos en tiempo real con control de `Stock`, categorías, tallas, precios en `C$` y prioridad para **Nuevo Drop**.
-2. **Google Drive**: Almacenamiento de fotografías organizadas por código de prenda (`PK-XXX`).
-3. **Google Apps Script**: API REST en formato JSON (`doGet`) y herramientas internas de gestión de inventario.
-4. **GitHub Pages**: Interfaz web responsiva optimizada para dispositivos móviles desde el enlace de Instagram.
-
----
-
-## 📂 Estructura del Repositorio
+## 📁 Estructura del proyecto
 
 ```text
-[App Escritorio Python / Panel Web Móvil]
-        │
-        ├──► Sube y optimiza fotos (IMG_001.jpg...) ──► Google Drive
-        ├──► Crea/actualiza fila de inventario ───────► Google Sheets
-        └──► Dispara ?accion=sincronizar ───────────► Google Apps Script (API JSON)
-                                                               │
-                                                               ▼
-                                                 [Catálogo Web (GitHub Pages)]
+pinkeli-catalogo/
+├── index.html          # Página principal (Nueva Colección + collage diagonal)
+├── catalogo.html       # Catálogo completo con filtros por categoría, talla y buscador
+├── detallePrenda.html  # Vista de detalle, galería de fotos, tallas y pedido directo
+├── quienes-somos.html  # Identidad de marca, servicios, alcance, misión, visión y valores
+├── informacion.html    # Tarifas de envío, puntos céntricos y medios de pago
+├── assets/
+│   ├── fondo-001.jpeg
+│   ├── hero-1.jpeg
+│   ├── hero-2.jpeg
+│   ├── hero-3.jpeg
+│   ├── banproLogo.png  # Logo de Banpro para medios de pago
+│   └── lafiseLogo.png  # Logo de Banco LAFISE para medios de pago
+└── README.md
 ```
 
-## Estructura de Datos (Google Sheets)
+## ✨ Páginas y funcionalidades
 
-La hoja `Inventario` utiliza las siguientes columnas (`A:I`):
+- **`index.html` (Inicio):** Escaparate de la *Nueva Colección* con collage diagonal de 3 fotos, barra de categorías (menú desplegable en móvil), navegación unificada (`Inicio`, `Catálogo`, `Quiénes somos`, `Información`) y botones flotantes de WhatsApp e Instagram.
+- **`catalogo.html` (Catálogo):** Consumo dinámico desde Google Apps Script, filtrado por categoría, talla, texto (nombre/color/código) y modo *Solo Nueva Colección*. Etiquetas de estado (*Nuevo* / *Agotada*) y botones flotantes de contacto.
+- **`detallePrenda.html` (Detalle de Prenda):** Carrusel de fotos con miniaturas, selector de tallas, estado de disponibilidad, prendas relacionadas y botones grandes directos para pedir por **WhatsApp** o **Instagram** (sin botones flotantes redundantes). Incluye bloque informativo general de envíos con enlace a `informacion.html`.
+- **`quienes-somos.html` (Quiénes somos):** Resumen de la tienda, servicios y alcance nacional junto con la historia, enfoque, misión, visión, objetivo y valores de **Pinkeli Store**.
+- **`informacion.html` (Información):**
+  - **Tarifas de envío:**
+    - *Masaya:* puntos céntricos **Gratis** y servicio a domicilio **C$50**.
+    - *Managua:* presencial o delivery **desde C$70** según distancia.
+    - *Departamentos:* envíos vía **Cargo Trans** (cotización por chat).
+  - **Puntos de encuentro frecuentes (tarjetas informativas):**
+    - *Masaya:* La Estación, Plaza Paseo, Parque Central, Parque San Miguel y Parque San Jerónimo.
+    - *Managua:* Metrocentro, Plaza Inter, Galerías Santo Domingo, Multicentro Las Américas y Centro Comercial Managua.
+  - **Medios de pago:** transferencias bancarias (**Banco LAFISE** y **Banpro** con sus respectivos logos) y pago en efectivo (con aviso de pago directo al delivery en Managua).
 
-| Columna | Campo | Descripción |
-| :--- | :--- | :--- |
-| **A** | `Código` | Identificador único correlativo (ej. `PK-001`) |
-| **B** | `Nombre` | Nombre comercial de la prenda |
-| **C** | `Categoría` | Clasificación en el catálogo |
-| **D** | `Color` | Variante o combinación de color |
-| **E** | `Talla` | Tallas disponibles separadas por coma (`S, M`) |
-| **F** | `Precio` | Precio en Córdobas (`C$`) |
-| **G** | `Stock` | Unidades disponibles (`0` oculta la prenda) |
-| **H** | `Portada` | URL directa de `IMG_001.jpg` |
-| **I** | `Nuevo` | Booleano (`TRUE` / `FALSE`) para insignia de novedad |
-
-## Despliegue
-
-El sitio es 100% estático y se despliega automáticamente desde la rama `main` mediante **GitHub Pages**. Cualquier cambio en inventario o fotografías se refleja sin necesidad de volver a hacer `commit` en este repositorio.
+## 🛠️ Tecnologías usadas
+- HTML5, CSS3 (diseño responsivo para móvil, tablet y escritorio) y JavaScript vanilla.
+- Google Fonts (*Great Vibes*, *Playfair Display* y *Poppins*).
+- Google Sheets + Google Apps Script como API de inventario.
+- GitHub Pages para despliegue estático.
