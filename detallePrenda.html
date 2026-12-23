@@ -706,11 +706,11 @@
         prendaActual.portada ||
         "";
 
-      const lineaImagen = primeraImagen ? `\n• Foto: ${primeraImagen}` : "";
+      const lineaImagen = primeraImagen ? `\n\n${primeraImagen}` : "";
 
       const mensaje = estaAgotada
-        ? `Hola Pinkeli, vi que esta prenda aparece agotada:\n• Prenda: ${prendaActual.nombre}\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}${lineaImagen}\n¿Volverá a entrar en stock?`
-        : `Hola Pinkeli, me interesa esta prenda:\n• Prenda: ${prendaActual.nombre}\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}\n• Precio: C$${prendaActual.precio}${lineaImagen}\n¿Tienen disponibilidad?`;
+        ? `¡Hola, *Pinkeli*! 💕 Vi que esta prenda aparece agotada:\n━━━━━━━━━━━━━━━\n👗 *Prenda:* ${prendaActual.nombre}\n🎨 *Color:* ${prendaActual.color || "Único"}\n📏 *Talla:* ${tallaElegida}\n━━━━━━━━━━━━━━━\n¿Volverá a entrar en stock? 💕${lineaImagen}`
+        : `¡Hola, *Pinkeli*! 💕 Me interesa esta prenda:\n━━━━━━━━━━━━━━━\n👗 *Prenda:* ${prendaActual.nombre}\n🎨 *Color:* ${prendaActual.color || "Único"}\n📏 *Talla:* ${tallaElegida}\n💵 *Precio:* C$${prendaActual.precio}\n━━━━━━━━━━━━━━━\n¿Tienen disponibilidad? ✨${lineaImagen}`;
 
       btnWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
     }
