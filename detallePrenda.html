@@ -701,13 +701,20 @@
       const btnWa = document.getElementById("btnWhatsapp");
       if (!btnWa || !prendaActual) return;
 
+      const primeraImagen =
+        (Array.isArray(prendaActual.galeria) && prendaActual.galeria.length > 0 && prendaActual.galeria[0]) ||
+        prendaActual.portada ||
+        "";
+
+      const lineaImagen = primeraImagen ? `\n• Foto: ${primeraImagen}` : "";
+
       const mensaje = estaAgotada
-        ? `Hola Pinkeli, vi que esta prenda aparece agotada:\n• Prenda: ${prendaActual.nombre} (${prendaActual.codigo})\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}\n¿Volverá a entrar en stock?`
-        : `Hola Pinkeli, me interesa esta prenda:\n• Prenda: ${prendaActual.nombre} (${prendaActual.codigo})\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}\n• Precio: C$${prendaActual.precio}\n¿Tienen disponibilidad?`;
+        ? `Hola Pinkeli, vi que esta prenda aparece agotada:\n• Prenda: ${prendaActual.nombre}\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}${lineaImagen}\n¿Volverá a entrar en stock?`
+        : `Hola Pinkeli, me interesa esta prenda:\n• Prenda: ${prendaActual.nombre}\n• Color: ${prendaActual.color || "Único"}\n• Talla: ${tallaElegida}\n• Precio: C$${prendaActual.precio}${lineaImagen}\n¿Tienen disponibilidad?`;
 
       btnWa.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensaje)}`;
     }
-
+    
     function renderizarRelacionados(inventario, actual) {
       const disponibles = inventario.filter(p => Number(p.stock) > 0 && p.codigo !== actual.codigo);
       const mismaCat = disponibles.filter(p => p.categoria === actual.categoria);
